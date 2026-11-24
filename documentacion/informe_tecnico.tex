@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\input{estilo.tex}
+\begin{document}
+{\Huge\bfseries\color{navy} URGENTIA 360\textdegree{}}\par
+{\Large Diseño de solución y demostrador operativo}\par
+\textbf{Informe técnico \textperiodcentered{} Equipo GLOW \textperiodcentered{} Versión 1.0}\par
+10 de noviembre de 2026 \textperiodcentered{} Universidad Nacional de Colombia
+
+\section{1. Resumen y definición del problema}
+Se propone un \textbf{tablero web local, basado en eventos y reglas}, para consultar el recorrido de episodios de urgencias desde la generación del turno hasta el egreso. El objetivo académico es mostrar trazabilidad, tiempos y pendientes que ameritan revisión humana. El problema abordado es la dificultad de reunir hitos y comprender dónde se acumulan esperas; no se afirma haber medido esa dificultad en la operación real de una clínica.
+
+La propuesta selecciona Python, pandas, Streamlit y Plotly: lectura directa del libro original, cálculo reproducible y navegación en un único equipo. No incorpora IA, un sistema de historia clínica ni servicios externos. El producto de esta entrega es una prueba funcional con información ficticia, no una aplicación asistencial lista para producción.
+
+\aviso{\textbf{Alcance probatorio.} La base no contiene pacientes, personal, capacidad, contratos o procesos reales. Ningún resultado del informe representa desempeño de una IPS. Las propuestas de esta entrega no acreditan autorización de Kantera para acceder a sistemas institucionales.}
+
+\subsection{Fuentes primarias y cortes}
+Se analizaron las tres páginas de las respuestas orientadoras de Kantera [1], con corte del 27/10/2026, y las nueve hojas del Excel [2], cuyo corte documental es el 05/11/2026. Se recorrieron todas las filas de episodios, eventos, órdenes y capacidad. Se conservaron los originales sin modificar y se registraron sus huellas SHA-256 en \texttt{analisis/auditoria.json}.
+
+El periodo ficticio de turnos es del 01 al 14 de octubre de 2026; el corte operativo del libro es \textbf{15/10/2026 00:00}. La revisión normativa de esta propuesta tiene fecha de referencia \textbf{10/11/2026}, distinta del corte de datos.
+
+\subsection{Qué está confirmado y qué no}
+\begin{tabularx}{\linewidth}{P{.22\linewidth}Y}
+\toprule\textbf{Clasificación} & \textbf{Contenido y consecuencia de diseño}\\\midrule
+Hecho reportado [1] & Se recomienda propuesta más demostrador; el Punto Cero es la generación del turno. Se reportó Data Hub y un tablero relacionado con urgencias.\\
+Referencia [1] & CUC es candidata a primera sede; el flujo local y el alcance del tablero existente siguen sin validar.\\
+Propuesta del equipo & Tablero modular; reglas visibles; separación entre demora activa, historia y revisión de datos.\\
+Supuesto demo & Zona horaria operativa Bogotá y lectura de fechas sin zona como horas locales; umbrales 30/120/120/30 min.\\
+Pendiente & ANS, presupuesto, responsables, reglas locales, permisos y disponibilidad de archivos, ETL o APIs.\\\bottomrule
+\end{tabularx}
+
+\pag{2. Necesidades, usuarios y alternativa elegida}
+\subsection{Necesidades traducidas a decisiones}
+Una persona asistencial necesita localizar un episodio, conocer qué hitos están registrados y verificar órdenes pendientes. Coordinación necesita distinguir acumulación de trabajo, demoras históricas y problemas de registro. Directivos necesitan indicadores agregados con denominadores y límites explícitos. La información para acompañantes debe limitarse a orientación autorizada y no revelar datos clínicos.
+
+\begin{tabularx}{\linewidth}{P{.20\linewidth}Y Y}
+\toprule\textbf{Usuario propuesto}&\textbf{Decisión que apoya}&\textbf{Límite humano}\\\midrule
+Asistencial & Revisar un pendiente y confirmar su registro & Interpretar resultados, revalorar, diagnosticar y definir conducta.\\
+Coordinación & Investigar una acumulación o solicitar verificación al equipo & Ajustar recursos o flujos con conocimiento del servicio.\\
+Directivos & Comparar intervalos de la cohorte e identificar preguntas & Aprobar metas y acciones tras validar calidad y contexto.\\
+Acompañantes & Recibir orientación general & Identidad, finalidad y contenido autorizados por la institución.\\\bottomrule
+\end{tabularx}
+
+\subsection{Alternativas razonables}
+\begin{tabularx}{\linewidth}{P{.22\linewidth}Y Y}
+\toprule\textbf{Alternativa}&\textbf{Fortaleza}&\textbf{Motivo de selección o descarte}\\\midrule
+Excel ampliado & Menor esfuerzo y familiaridad & Adecuado para análisis; menos claro para recorrer eventos, cambiar cortes y separar vistas.\\
+Tablero web local & Navegación, reglas y cálculos en una base común & \textbf{Seleccionado.} Ejecutable por un estudiante, sin infraestructura institucional.\\
+Plataforma con IA e integración completa & Potencial de automatización futura & No justificada por la evidencia disponible: faltan accesos, semántica y validación. Mayor dificultad de demostración.\\\bottomrule
+\end{tabularx}
+
+\subsection{Casos de uso principales}
+\begin{enumerate}
+\item Consultar la cohorte por periodo del turno, triage conocido al corte, etapa y estado.
+\item Buscar un ID ficticio y reconstruir cronológicamente sus hitos.
+\item Diferenciar solicitud, toma/inicio, disponibilidad y revisión de una orden.
+\item Ver señales de espera activa y contrastarlas con el personal responsable.
+\item Explorar indicadores, distribuciones y turnos por bloques de cuatro horas.
+\item Reproducir otro corte sin mostrar marcas futuras como si ya hubieran ocurrido.
+\end{enumerate}
+La aceptación de una señal, su responsable y su resolución persistente son capacidades futuras. En esta entrega las señales se recalculan; no hay una bandeja clínica ni notificaciones a personas.
+
+\pag{3. Recorrido y semántica de los estados}
+\begin{center}\includegraphics[width=\linewidth]{../presentacion/recorrido.pdf}\end{center}
+\subsection{Punto Cero y dos relojes}
+\texttt{fecha\_turno} abre el seguimiento operativo. El intervalo turno--inicio de triage describe la espera previa a esa valoración. El intervalo fin de triage--primera valoración usa \texttt{triage\_fin} como aproximación de la clasificación. Se conserva esta separación porque las referencias de triage no convierten el turno en el inicio de un ANS ni validan la definición técnica de todos los hitos.
+
+La admisión es un registro administrativo, no una condición para prestar atención inmediata. Hay 22 primeras valoraciones antes de la admisión y 12 antes del fin del triage, estas últimas todas de categoría I. No se altera su cronología para imponer un flujo secuencial artificial.
+
+\subsection{Ramas y eventos disponibles}
+Tras la valoración pueden solicitarse laboratorio e imagen en paralelo. La disponibilidad de un resultado es distinta de su revisión. La definición de conducta no equivale necesariamente al egreso. Observación y revaloración forman parte del diseño funcional; en el Excel no hay eventos dedicados de entrada/salida de observación ni una consulta de revaloración independiente. \texttt{Resultado revisado} está en la fase Revaloración, pero no demuestra por sí solo una nueva valoración clínica completa.
+
+Al corte original se muestra \texttt{area\_actual\_simulada} como \textbf{área reportada}, una fotografía suministrada. Para otros cortes no se inventa esa ubicación. Se muestra una \textbf{etapa derivada} de los hitos: espera de triage, en triage, espera de admisión/valoración, atención/seguimiento, resultados pendientes, revisión pendiente, conducta definida/seguimiento o egresado. La etapa derivada no pretende describir una ubicación física.
+
+\subsection{Reglas de reproducción}
+Para un corte $c$ sólo se incluyen episodios cuyo turno ocurrió antes o en $c$. Las marcas posteriores se ocultan; una orden aparece sólo después de su solicitud. La categoría se presenta como ``Sin clasificar'' hasta finalizar triage. Un episodio está abierto si no tiene egreso visible al corte, aunque en el archivo completo cierre después.
+
+Para órdenes se evalúan hitos visibles en este orden: revisión, disponibilidad, toma/inicio y solicitud. Un evento nunca autoriza a completar un campo ausente. La línea de tiempo conserva eventos posteriores al egreso cuando existen y explica que requieren revisión. La diferencia entre registros consecutivos es separación temporal, no duración de una actividad asistencial.
+
+\pag{4. Arquitectura y flujo de información}
+\begin{center}\includegraphics[width=\linewidth]{../presentacion/arquitectura.pdf}\end{center}
+\subsection{Implementación disponible}
+El libro original permanece en la raíz del proyecto. \texttt{modelo.py} carga las tablas con pandas/openpyxl, convierte fechas, aplica el corte y calcula indicadores. \texttt{app.py} genera la navegación de Streamlit y los gráficos Plotly. \texttt{auditar.py} produce controles, cifras, contraste y detalle de hallazgos. No hay base de datos adicional, escrituras sobre el Excel, API institucional ni procesamiento en nube.
+
+Streamlit escucha en \texttt{127.0.0.1:8501}; la telemetría de uso está desactivada. Los paquetes descargados son herramientas de desarrollo; no se subió el libro a servicios externos. Las capturas incluidas se obtuvieron del prototipo local en Chrome.
+
+\subsection{Mapa de fuentes futuras, sin conectividad acreditada}
+\begin{tabularx}{\linewidth}{P{.25\linewidth}Y Y}
+\toprule\textbf{Fuente candidata [1]}&\textbf{Información a contrastar}&\textbf{Validación necesaria}\\\midrule
+Sofía/Digiturno & Emisión del turno y correspondencia de episodio & Cobertura del Punto Cero, duplicación y vínculo con HIS.\\
+Athenea/HIS & Triage, admisión, valoración, conducta y egreso & Significado del hito, autor y método de captura.\\
+LIS; PACS/RIS & Solicitud, toma/inicio, resultado y revisión & Identificador estable de orden, latencia y sistema dueño de revisión.\\
+Censo General & Ubicación y movimientos & Definición de ocupación y consistencia con egreso.\\
+Data Hub/tablero & Indicadores o eventos ya consolidados & Reutilización, cobertura, actualización y brechas reales.\\\bottomrule
+\end{tabularx}
+
+Una primera integración podría ser un lote autorizado de archivos; una API sólo se consideraría si TI/KAI confirma su existencia y uso. No se impone FHIR ni se afirma adopción institucional.
+
+\subsection{Contrato mínimo propuesto para una fase posterior}
+Conservar ID de episodio, ID y versión del evento, tipo, fecha de ocurrencia y de recepción, sistema fuente y responsable de registro. Incorporar \texttt{orden\_id} en eventos de órdenes. Separar fecha de captura de fecha clínica para medir latencia. Resolver duplicados con llave de fuente e idempotencia, conservar correcciones con trazabilidad y poner conflictos en revisión; no sobrescribir silenciosamente historia. Estas capacidades no están implementadas en la demo.
+
+\pag{5. Base sintética y diccionario aplicado}
+\begin{tabularx}{\linewidth}{P{.25\linewidth}rY}
+\toprule\textbf{Hoja}&\textbf{Filas de datos}&\textbf{Uso en esta entrega}\\\midrule
+EPISODIOS &360&Una fila por episodio, 24 campos; hitos y atributos ficticios.\\
+EVENTOS &4.240&Una fila por evento, 10 campos; secuencia del recorrido.\\
+ORDENES\_\newline DIAGNOSTICAS &495&Una fila por orden, 13 campos; cadena diagnóstica.\\
+CAPACIDAD\_\newline SIMULADA &84&Bloques inventados de cuatro horas, 9 campos.\\
+LEEME &\multicolumn{1}{l}{19 filas de hoja}&Avisos, finalidad, relaciones y prohibiciones.\\
+PARAMETROS &14&Corte, metas conocidas y asuntos por definir.\\
+DICCIONARIO &56&Definiciones de las 56 columnas de las cuatro tablas.\\
+FUENTES\_PUBLICAS &7&Referencias regulatorias y conceptuales.\\
+TABLERO\_DEMO &\multicolumn{1}{l}{28 filas de hoja}&Valores de referencia, distribución y casos sugeridos.\\\bottomrule
+\end{tabularx}
+Las cifras de LEEME y TABLERO\_DEMO cuentan filas físicas, incluidas cabeceras y espacios; no se interpretan como registros operativos.
+
+\subsection{Relaciones y tipos}
+\texttt{EPISODIOS.episodio\_id} es llave única y se relaciona uno a muchos con eventos y órdenes. \texttt{orden\_id}, \texttt{evento\_id} y \texttt{bloque\_id} son únicos. No hay una llave individual de paciente real. \texttt{sede\_escenario} vale SEDE-DEMO-01 y no identifica CUC.
+
+El diccionario original ofrece tipos genéricos. La implementación concreta IDs y categorías como texto; fechas como marcas temporales sin zona; intervalos y capacidad como valores numéricos. Conserva categorías I--V. Los campos derivados del Excel se recalculan desde fechas y se comparan, en lugar de aceptarlos sin verificación.
+
+\subsection{Limitación de la relación con órdenes}
+EVENTOS no contiene \texttt{orden\_id}. Se cotejaron multiconjuntos por episodio, tipo de hito y fecha contra las marcas de órdenes y episodios: no faltan ni sobran eventos en esa comparación. Esto \textbf{no demuestra una relación uno a uno entre un evento y una orden} si varias órdenes comparten hito/hora. La tabla de órdenes es la fuente para el detalle por orden; la línea de tiempo muestra los eventos sin asignaciones inventadas.
+
+\subsection{Faltantes y estados}
+EPISODIOS tiene 10 egresos, destinos y duraciones finales ausentes; 6 definiciones de conducta ausentes. Los 10 estados ``En atención'' concuerdan con egresos nulos. En órdenes faltan 8 tomas/inicios, 117 disponibilidades y 119 revisiones. Son 376 revisadas, 109 en proceso, 8 solicitadas y 2 disponibles. La ausencia de una revisión no es sinónimo de ausencia de resultado.
+
+\pag{6. Auditoría, hallazgos y contraste}
+\subsection{Controles ejecutados sobre todas las filas}
+No se detectaron llaves nulas o duplicadas en las cuatro tablas, filas completamente duplicadas, episodios huérfanos, categorías ajenas a I--V ni marcas posteriores al corte. Los estados de episodios y órdenes concuerdan con sus marcas. Las seis columnas de intervalos precomputados coinciden con las diferencias recalculadas. No hay eventos anteriores al turno ni intervalos negativos dentro de la cadena solicitud--toma--resultado--revisión.
+
+\begin{tabularx}{\linewidth}{P{.30\linewidth}rY}
+\toprule\textbf{Hallazgo}&\textbf{N}&\textbf{Tratamiento y límite de interpretación}\\\midrule
+Valoración antes del fin de triage &12&Todos de triage I; posible simultaneidad. Preservar marcas y excluir de promedios de espera no negativa. No imputar cero.\\
+Valoración antes de admisión &22&No exigir admisión como antecedente de atención. Validar semántica local.\\
+Órdenes sin resultado en cerrado &108&Revisión de datos/política de cierre; no contarlas como pacientes esperando atención.\\
+Revisiones después del egreso &47&Conservar; no reabrir automáticamente. Corresponden a 47 eventos posteriores al egreso.\\
+Órdenes sin resultado en abierto &9&Pendientes visibles al corte; revisar por orden y antigüedad.\\\bottomrule
+\end{tabularx}
+
+\subsection{Contraste con TABLERO\_DEMO}
+Se reproducen sus nueve indicadores numéricos principales con las mismas reglas originales: 360 episodios, 10 abiertos, 350 cerrados, 495 órdenes, 4.240 eventos, 48 de triage II, 21 II con valoración a más de 30 minutos, 16,5861 min turno--triage y 91,8861 min fin triage--médico. También coincide la distribución I:17, II:48, III:188, IV:86 y V:21.
+
+El último promedio incluye 12 diferencias negativas, que suman $-38$ minutos. Al excluir esos pares, la medida de espera no negativa propuesta es:
+\[
+\overline{W}_{\geq0}=\frac{\sum_{i:\,W_i\geq0}W_i}{348}=95{,}1638\ \text{min}.
+\]
+La diferencia respecto al Excel es \textbf{una decisión analítica documentada}, no un error de lectura ni una corrección del archivo. No se usa una espera negativa como compensación de la de otro episodio. La interpretación clínica de la simultaneidad queda pendiente.
+
+\subsection{Qué permiten inferir los hallazgos}
+Estos patrones pertenecen a una simulación. Una revisión posterior al egreso no demuestra daño, ni una orden pendiente demuestra una necesidad clínica vigente. La aplicación puede localizar hechos y conflictos; sólo un responsable puede explicar si reflejan actividad paralela, documentación tardía o inconsistencia. Detalles y conteos se conservan en \texttt{hallazgos\_detalle.json}; el contraste queda en CSV.
+
+\pag{7. Indicadores y especificación de cálculo}
+Sea $t_0$ el turno, $t_{ti}$ inicio de triage, $t_{tf}$ fin, $t_m$ primera valoración, $t_e$ egreso y $c$ corte. Para órdenes: $t_s$ solicitud, $t_r$ resultado y $t_v$ revisión. Un intervalo se expresa como $(t_b-t_a)/60$ cuando las fechas se representan en segundos.
+
+La cohorte se selecciona por \textbf{fecha de generación del turno}, inclusive la fecha inicial y exclusiva la medianoche posterior a la final. Los filtros se combinan por intersección. Las órdenes y eventos se restringen a esos episodios y al corte. No se trata de una cohorte de egresos ni de resultados realizados en el periodo.
+
+\begin{tabularx}{\linewidth}{P{.31\linewidth}P{.18\linewidth}r r r}
+\toprule\textbf{Intervalo}&\textbf{Fórmula}&\textbf{n}&\textbf{Media}&\textbf{P90}\\\midrule
+Turno--inicio triage &$t_{ti}-t_0$&360&16,59&32,00\\
+Fin triage--médico, no negativo &$t_m-t_{tf}$&348&95,16&171,90\\
+Turno--médico &$t_m-t_0$&360&111,71&190,20\\
+Estancia cerrada &$t_e-t_0$&350&380,70&607,30\\
+Solicitud--resultado &$t_r-t_s$&378&104,11&156,00\\
+Resultado--revisión &$t_v-t_r$&376&37,42&62,00\\\bottomrule
+\end{tabularx}
+Todos los valores de tiempo de esta tabla están en \textbf{minutos}, con dos decimales sólo para presentación. Media $=\sum\Delta_i/n$; P50 es la mediana y P90 el cuantil 0,90 con interpolación lineal de pandas. Si $n=0$ se muestra ``Sin pares'', no cero.
+
+\subsection{Denominadores y exclusiones}
+Se incluyen pares con ambas marcas visibles y diferencia no negativa; se excluyen faltantes, hitos futuros y diferencias negativas. Las 10 estancias abiertas no se imputan como completas: se informa separadamente $c-t_0$, tiempo transcurrido hasta el corte. Las 117 órdenes sin resultado y las 2 con resultado sin revisión se cuentan como existencias; no reciben duración final.
+
+Los promedios diagnósticos incluyen todos los pares válidos, incluso revisiones posteriores al egreso, porque describen la cadena registrada de la orden. Deben leerse junto al aviso de calidad. No estiman el tiempo de resolución clínica durante urgencias. Tampoco se suman tiempos de varias órdenes en paralelo como estancia del paciente.
+
+\subsection{Conteos y comparación de triage II}
+Abiertos $=\#\{t_0\leq c,\ t_e\ \text{no visible}\}=10$; cerrados $=350$. Sin resultado $=117$ órdenes de 495; se separan 108 en episodios cerrados y 9 en abiertos. Con resultado sin revisión $=2$; ambos episodios están abiertos al corte.
+
+Entre los 48 pares medidos de triage II, 21 superan 30 min: $100\times21/48=43{,}75\%$. No incluye esperas activas sin valoración en su denominador; éstas tienen señal aparte. No es un indicador de cumplimiento real ni una ficha normativa certificada. Triage I no se modela como una tolerancia numérica de espera.
+
+\pag{8. Reglas, alertas y posibles cuellos de botella}
+\subsection{Reglas disponibles}
+\begin{tabularx}{\linewidth}{P{.24\linewidth}P{.23\linewidth}Y}
+\toprule\textbf{Señal}&\textbf{Condición al corte}&\textbf{Naturaleza y acción sugerida}\\\midrule
+Espera de triage &Sin inicio; $c-t_0>30$ min&Umbral demo editable. Verificar registro y consultar al responsable.\\
+Triage I sin valoración &Clasificación visible, valoración ausente&Referencia de atención inmediata; no establece espera tolerable. Revisión inmediata del registro y situación.\\
+Triage II sin valoración &Desde fin triage $>30$ min&Referencia normativa separada del turno; confirmar hitos con el equipo.\\
+Espera médica III--V &Sin valoración; desde fin triage $>120$ min&Umbral demo editable, no meta nacional ni ANS institucional.\\
+Solicitud sin resultado &Ausencia de disponibilidad y $c-t_s>120$ min&Editable. Si episodio cerrado, etiqueta de revisión de datos; si abierto, pendiente operativo.\\
+Resultado sin revisión &Disponible, no revisado; $c-t_r>30$ min&Editable. No implica resultado crítico; no se conoce su contenido.\\\bottomrule
+\end{tabularx}
+
+Los umbrales se cambian en la barra lateral y se aplican a la sesión; no se guardan ni reemplazan reglas institucionales. La comparación es estricta: 30 minutos exactos no ``superan 30''. Triage I y el valor de referencia de II no son editables como umbrales demo. Se conservan demoras históricas II en una consulta separada; al registrarse la valoración deja de existir la espera activa.
+
+\subsection{Presentación y revisión humana}
+Cada señal incluye episodio, objeto (episodio u orden), motivo, minutos observados, referencia y tipo. Se usan texto y etiquetas; el color no es el único medio para entenderla. Las filas no son pacientes únicos. La lista conserva el orden de registros y no constituye una clasificación de prioridad clínica.
+
+La persona revisa la fuente, confirma si el pendiente sigue vigente y decide cómo escalarlo por los canales autorizados. En una evolución institucional se registrarían responsable, aceptación, comentario, cierre y trazabilidad. En la demo no hay confirmación clínica, persistencia ni envío de mensajes.
+
+\subsection{Cuellos de botella: señales exploratorias}
+Se muestran conteos de episodios abiertos por etapa derivada, distribución de tiempos y turnos por bloque de cuatro horas. Una concentración de pendientes y esperas elevadas puede motivar una investigación. \textbf{No identifica causalidad ni suficiencia de dotación.} La fotografía final tiene pocos abiertos y deja fuera la acumulación ocurrida antes; la reproducción permite explorar otros cortes, sin atribuir efectos a la capacidad inventada.
+
+No se calcula ocupación de observación ni productividad médica: faltan entradas/salidas y asignaciones. El cierre de un episodio no elimina órdenes; una política de cancelación o cierre de órdenes requiere validación independiente.
+
+\pag{9. Marco normativo y brechas de reporte}
+\subsection{Normas vigentes consultadas al 10/11/2026}
+La Resolución 5596/2015 [3], arts. 5--6, establece atención inmediata para I y máximo 30 min para II; los tiempos promedio III--V corresponden al prestador. Exige reevaluación de pacientes en espera e impide utilizar triage para negar atención. La demo conserva hitos separados y no certifica cumplimiento de la oportunidad clínica.
+
+La Resolución 373/2026 [4] prevé reporte trimestral en PISIS/SISPRO, certificación mediante firma digital y estructura de archivo con registro de control tipo 1 y detalles tipos 2 y 3. Se revisaron las 24 páginas, incluido el anexo. La fase de adopción total se sitúa desde noviembre de 2026 (art. 12); no se infiere el estado de implementación de una IPS particular.
+
+\begin{tabularx}{\linewidth}{P{.29\linewidth}Y Y}
+\toprule\textbf{Requisito del anexo [4]}&\textbf{Aporte potencial del modelo}&\textbf{Brecha de esta demo}\\\midrule
+Tipo 1: sede, periodo y total de registros &Corte y conteos reproducibles&No hay código REPS, NIT, nombre ni archivo oficial validado.\\
+Tipo 2: identificación, régimen, pagador, EAPB, edad/unidad y sexo &Ninguna caracterización real&ID de episodio no sustituye documento; grupo de edad no sustituye edad exacta.\\
+Tipo 3, campos 4--7: ingreso, clasificación, categoría y consulta &Turno, fin triage, categoría y valoración&Turno no prueba ingreso físico. Homologación semántica pendiente.\\
+Tipo 3, 8--24: diagnósticos, interconsulta, remisión, procedimientos y medicamentos &No se implementan&Sin CIE-10, CUPS ni marcas clínicas necesarias. No inferir ``No'' de ausencia de datos.\\
+Tipo 3, 25--28: ayuda diagnóstica principal &Solicitud y toma/inicio por orden&No identifica estudio principal ni su CUPS; no seleccionar por mayor duración sin criterio clínico.\\
+Tipo 3, 29--32: conducta, egreso y estado vital &Conducta y egreso parciales&Destino no equivale a conducta codificada o estado vivo/muerto.\\
+Archivo y envío &Posible capa futura de preparación&Sin serialización oficial, catálogos, firma, credenciales o doble validación PISIS.\\\bottomrule
+\end{tabularx}
+
+El anexo exige formato y reglas específicas (separador pipe, tipos, longitudes y obligatoriedad condicional); una tabla CSV de la demo no los satisface. Su capítulo 3 vincula el cumplimiento del reporte a la segunda validación exitosa. Por tanto, \textbf{capturar hitos puede aportar insumos, pero este prototipo no cumple ni demuestra el reporte regulatorio}. La matriz orienta una futura evaluación, sin fabricar datos clínicos ausentes.
+
+\pag{10. Proyecto normativo, privacidad y control de acceso}
+\subsection{Propuesta de modificación: estado distinto de una norma}
+La página oficial de proyectos [5] publica ``PR MODIFICA RES 373 DE 2026 REV271026 v1'', con consulta del \textbf{06/11/2026 17:00 al 13/11/2026 17:00}. Se descargó el PDF oficial de tres páginas y se leyó completo. Al corte de este trabajo se trata como \textbf{proyecto en consulta}, no como una resolución modificatoria ya expedida.
+
+Propone modificar los arts. 1 y 3, disponer y administrar electrónicamente TGE195URGE, versionar actualizaciones con antelación mínima de 30 días y aplicarlas a partir del periodo que inicia el 01/01/2027. Prevé una transición para ventanas de transmisión en curso y dejar sin efecto el anexo original al entrar en vigencia según sus disposiciones. Estas condiciones son \textbf{propuestas}, no obligaciones nuevas que esta entrega declare aplicables.
+
+Se guardó también el anexo electrónico enlazado por el proyecto para consulta [8]. Su disponibilidad no acredita por sí sola su exigibilidad ni modifica el estado de la consulta. Antes de una implementación debe comprobarse la publicación definitiva, la versión y la fecha de exigibilidad del anexo. La capa de reporte futura debe estar versionada y separada de los cálculos operativos.
+
+\subsection{Reserva y finalidad}
+La Ley 1581/2012 [6], arts. 4--6 y 17--18, exige tratamiento legítimo y seguro; la información de salud es sensible. La Resolución 1995/1999 [7], arts. 1, 13--14 y 16--18, establece reserva, custodia y acceso restringido de la historia clínica. Su aplicación a datos reales requiere valoración jurídica de finalidad, base de tratamiento, destinatarios y conservación. El carácter académico no constituye autorización para usar historias reales.
+
+\begin{tabularx}{\linewidth}{P{.20\linewidth}Y Y}
+\toprule\textbf{Perfil propuesto}&\textbf{Mínimo de información}&\textbf{Control futuro necesario}\\\midrule
+Asistencial &Episodios asignados, hitos y órdenes necesarias&Identidad, asignación y autorización en servidor.\\
+Coordinación &Estado operativo de la sede, sin notas clínicas&Ámbito por sede y finalidad, registro de consultas.\\
+Directivos &Agregados y periodos&Restricción de detalle, evaluación de grupos pequeños.\\
+Acompañantes &Turno autorizado y orientación limitada&Verificación del vínculo y canal privado; sin triage ni resultados.\\\bottomrule
+\end{tabularx}
+
+El selector actual sólo cambia contenido y no controla acceso. Para datos reales se requerirían SSO institucional, autorización en servidor, cifrado en tránsito y reposo, sesiones seguras, auditoría, retención aprobada y gestión de incidentes. La demo sólo utiliza datos ficticios, no recoge credenciales ni contiene diagnósticos o resultados clínicos. No debe abrirse a la red para utilizar datos reales.
+
+\pag{11. Prototipo implementado y navegación}
+\begin{center}\includegraphics[width=.98\linewidth]{../presentacion/captura_tablero.png}\end{center}
+{\small\textbf{Figura.} Captura real del demostrador local, cohorte completa al corte original. Los números visibles son sintéticos.}
+
+\subsection{Mapa de la experiencia}
+La barra lateral ofrece perfil, reproducción del corte y cuatro umbrales demo. El área principal muestra filtros y cinco cifras: episodios, abiertos, promedio turno--triage, órdenes sin resultado y disponibles sin revisión. Las pestañas separan operación, recorrido, órdenes, indicadores y calidad/alcance.
+
+En \textbf{Operación}, la tabla distingue etapa derivada y área reportada. Las señales separan pendientes activos de revisión de datos en cerrados. \textbf{Recorrido} permite búsqueda y acceso directo a cuatro casos reales de la base ficticia, con gráfica temporal, marcas y separaciones entre eventos. \textbf{Órdenes} filtra tipo y estado e identifica pendientes de episodios abiertos. \textbf{Indicadores} presenta n, media, P50 y P90 y carga por bloque. \textbf{Calidad} expone controles, contraste y límites.
+
+La vista Asistencial permite revisar los mismos datos ficticios de detalle; no filtra por asignación real. Directivos muestra agregados sin selector de episodio. Acompañantes muestra sólo un concepto textual sin filas de pacientes. La demostración de roles es funcional en contenido, no en seguridad.
+
+\pag{12. Casos de demostración verificables}
+\subsection{Caso 1: una demora post-triage explicable}
+Seleccionar DEM-URG-00313 en Recorrido, sin filtros de cohorte. El 04/10 registra turno 14:13, inicio triage 14:16, fin 14:19, admisión 14:20, primera valoración 15:04, conducta 16:25 y egreso 16:50. Es categoría II. Hay \textbf{45 min fin triage--valoración} y 51 min turno--valoración: son relojes diferentes.
+
+Activar reproducción, fecha 04/10 y hora 15:00. El mismo episodio está abierto y tiene \textbf{41 min de espera activa} desde clasificación; la valoración de 15:04 aún no aparece. La señal pide revisión humana. Al pasar a 15:04 se registra la valoración y desaparece la espera activa; la demora histórica permanece. Regresar al corte original antes del siguiente caso.
+
+\subsection{Caso 2: solicitud, resultado y revisión separados}
+Seleccionar DEM-URG-00085 al corte original. Tiene triage III y valoración a las 22:17 del 14/10. La imagen \textbf{ORD-FICT-000125} se solicitó a las 22:33, inició a las 23:15 y no tiene resultado al corte: han transcurrido \textbf{87 min desde solicitud}. El umbral demo por defecto de 120 min no se supera. Reducirlo a 60 muestra cómo cambia la señal, sin cambiar los datos ni afirmar un ANS de imágenes.
+
+Tiene además laboratorio ORD-FICT-000123 solicitado 22:37 sin resultado y ORD-FICT-000124 con resultado 23:00 y revisión 23:16. El área reportada dice ``En observación'', mientras la etapa derivada indica resultados pendientes: no son conceptos equivalentes. No hay marcas que permitan medir duración de observación.
+
+\subsection{Caso 3: abierto no equivale a estancia terminada}
+Seleccionar DEM-URG-00289. Turno 14/10 21:46, triage 21:57--22:01, admisión 22:03 y valoración 23:36. No hay conducta ni egreso; está abierto. \textbf{134 min} es tiempo hasta el corte, no duración final. ORD-FICT-000404 y ORD-FICT-000405 se solicitaron 23:45 y 23:56 sin toma o resultado. Su antigüedad es 15 y 4 min; no deben completarse con resultados inventados.
+
+\subsection{Caso opcional: disponible aún no revisado}
+DEM-URG-00223 tiene ORD-FICT-000310, resultado disponible 14/10 23:31 y sin revisión. Al corte son 29 min: no supera el umbral de 30; con umbral demo de 20 aparece la señal. El ejemplo permite explicar por qué ``resultado disponible'' no es lo mismo que ``revisado''.
+
+\aviso{\textbf{Acción que se demuestra:} localizar, explicar el reloj y solicitar verificación al equipo. Nunca diagnosticar con la alerta, prometer atención a una hora, negar un servicio ni alterar la prioridad clínica.}
+
+\pag{13. Validación, riesgos y plan por fases}
+\subsection{Verificación ejecutada}
+Se ejecutaron ocho pruebas automatizadas del motor sobre la base original: recuentos/denominadores, caso antes/después de valoración, ocultación de hitos futuros, separación de pendientes en cerrados, casos seleccionados, cohorte vacía, umbrales y límite estricto, y órdenes restringidas a la cohorte. Pasaron las ocho.
+
+AppTest verificó carga, vista agregada, concepto de acompañantes, acceso al caso de demora, corte histórico y filtros sin coincidencias. Se abrió el servidor local en Chrome, se navegó al recorrido, se tomaron las capturas reales y se comprobó ausencia de excepciones visibles. Se revisaron los PDF y PowerPoint abrió y exportó las ocho diapositivas, sin desbordamientos de texto detectados. No se realizaron pruebas con sistemas, usuarios clínicos o datos reales.
+
+\begin{tabularx}{\linewidth}{P{.20\linewidth}Y Y}
+\toprule\textbf{Riesgo}&\textbf{Efecto}&\textbf{Respuesta propuesta}\\\midrule
+Semántica incorrecta de hitos &Alertas y tiempos engañosos&Validar con dueño funcional; conservar fechas y exclusiones.\\
+Registro tardío o faltante &Pendiente aparente&Añadir recepción/frescura y contrastar fuente antes de actuar.\\
+Fatiga de alertas &Desatención de señales&Definir responsables, agrupar y medir utilidad en piloto.\\
+Exposición por selector de rol &Acceso no autorizado&No usar datos reales; implementar autorización efectiva antes del piloto.\\
+Duplicación del tablero &Costo sin valor incremental&Revisar Data Hub y documentar brecha antes de integrar.\\
+Cambio de anexo &Reporte inválido&Versionar especificación y validar publicación/exigibilidad oficial.\\\bottomrule
+\end{tabularx}
+
+\subsection{Plan austero con puertas de validación}
+\begin{tabularx}{\linewidth}{P{.18\linewidth}Y Y}
+\toprule\textbf{Fase}&\textbf{Resultado}&\textbf{Condición de avance}\\\midrule
+0. Académica (entregada)&Demo local, documentos y auditoría&Reproducción y sustentación docente.\\
+1. Contraste funcional &Mapa real y brecha del tablero existente&Kantera/Urgencias confirman alcance y responsables.\\
+2. Prueba técnica &Lote autorizado y reglas de calidad&TI/KAI y Jurídica aprueban acceso, finalidad y seguridad.\\
+3. Piloto acotado &Una sede/turno, lectura y revisión humana&Semántica acordada, identidad y permisos probados; señales evaluadas.\\
+4. Evolución &Escala, auditoría y eventual capa de reporte&Beneficio demostrado y requisitos regulatorios validados.\\\bottomrule
+\end{tabularx}
+No se comprometen semanas, costos ni recursos institucionales. Una valoración posterior debe medir concordancia de hitos, retraso de captura, utilidad de señales y tiempo para localizar pendientes; una mejora clínica u operativa requiere diseño de evaluación específico.
+
+\pag{14. Criterios de aceptación, preguntas y referencias}
+\subsection{Criterios y asuntos por validar}
+La entrega académica es aceptable si reproduce los conteos, explica todos los denominadores, reconstruye los tres casos sin datos inventados, diferencia simulación e integración futura y se ejecuta localmente con los originales. Una prueba institucional adicional necesitaría comparar una muestra autorizada contra su sistema fuente, validar accesos de cada rol y comprobar el tratamiento de duplicados, correcciones, latencia y fallos.
+
+\begin{tabularx}{\linewidth}{P{.23\linewidth}Y}
+\toprule\textbf{Responsable a consultar}&\textbf{Preguntas concretas}\\\midrule
+Kantera/dueño funcional &¿Qué cubre el tablero actual? ¿Qué brecha justifica un módulo? ¿CUC será sede de contraste? ¿Cuál es el criterio académico de éxito?\\
+Urgencias/asistencial &¿Qué significa cada marca? ¿Cómo se registran observación, revisión y revaloración? ¿Puede cerrarse con órdenes pendientes? ¿Quién atiende cada señal? ¿Qué metas III--V están aprobadas?\\
+TI/KAI &¿Qué exportaciones o interfaces se autorizan? ¿Qué sistema domina cada hito? ¿Cómo unir turno, episodio y orden? ¿Qué latencia, herramientas y controles son admisibles?\\
+Jurídica / privacidad / reporte &¿Finalidad y base de tratamiento? ¿Accesos y conservación? ¿ANS internos o contractuales? ¿Versión exigible del anexo y evidencia de validaciones PISIS?\\\bottomrule
+\end{tabularx}
+
+\subsection{Conclusiones}
+La alternativa elegida es viable como demostración académica: vuelve navegable la base suministrada y permite explicar recorridos, pendientes y reglas en pocos minutos. Su valor inmediato es mostrar una forma verificable de organizar información y detectar asuntos por revisar. La integración, el control real de acceso, los ANS y el cumplimiento de reporte son etapas posteriores sujetas a evidencia y autorización.
+
+\subsection{Bibliografía y trazabilidad}
+{\footnotesize
+\begin{enumerate}[label={[\arabic*]}]
+\item Kantera. \emph{URGENTIA 360\textdegree{}: Respuesta institucional orientadora al equipo GLOW}. 27/10/2026. PDF suministrado, 3 páginas.
+\item \emph{URGENTIA 360\textdegree{} -- Base de Datos Sintetica. UNAL\_Kantera 2026}. Excel suministrado, nueve hojas; documentación 05/11/2026. Uso exclusivo del equipo académico autorizado.
+\item MinSalud. Resolución 5596 de 2015, arts. 5--6 y 10. \href{https://normograma.supersalud.gov.co/compilacion/docs/resolucion_minsaludps_5596_2015.htm}{Texto oficial en Supersalud}; PDF de MinSalud archivado en fuentes.
+\item MinSalud. Resolución 373 de 2026 y anexo técnico, 24 páginas. \href{https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/DIJ/resolucion-0373-de-2026.pdf}{PDF oficial}. Arts. 3--4, 11--13 y anexo, pp. 8--24.
+\item MinSalud. \href{https://www.minsalud.gov.co/Normativa/Paginas/proyectos-actos-administrativos.aspx}{Proyectos de actos administrativos}; \href{https://www.minsalud.gov.co/Normativa/proyactadm/PR\%20MODIFICA\%20RES\%20373\%20DE\%202026\%20REV271026\%20v1.pdf}{proyecto de modificación de la 373, REV271026 v1}. Consulta 6--13/11/2026, PDF de 3 páginas archivado.
+\item Congreso de Colombia. Ley 1581 de 2012. \href{https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981}{Gestor Normativo, Función Pública}.
+\item MinSalud. Resolución 1995 de 1999. \href{https://normograma.supersalud.gov.co/compilacion/docs/resolucion_minsalud_r1995_99.htm}{Compilación oficial en Supersalud}. Reserva y acceso; no se usa el texto original derogado del art. 15 para fijar conservación.
+\item MinSalud. \href{https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PSA/cvsf05-anexo-tecnico-mgte-urgencias.pdf}{Anexo electrónico enlazado por el proyecto}. Guardado para contraste, sin atribuir exigibilidad por su sola publicación.
+\end{enumerate}
+Fuentes oficiales consultadas para el corte del 10/11/2026. Registro de consultas y copias: \texttt{documentacion/fuentes/}. Resultados reproducibles: \texttt{analisis/}.}
+\end{document}

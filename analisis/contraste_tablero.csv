@@ -1,0 +1,10 @@
+﻿indicador,excel,reproducido_sin_excluir,valor_tablero_propuesto,reproduccion_coincide
+Episodios ficticios,360.0,360.0,360.0,True
+Episodios abiertos en corte,10.0,10.0,10.0,True
+Episodios cerrados,350.0,350.0,350.0,True
+Órdenes ficticias,495.0,495.0,495.0,True
+Eventos trazables,4240.0,4240.0,4240.0,True
+Triage II (registros),48.0,48.0,48.0,True
+Triage II con valoración >30 min (demo),21.0,21.0,21.0,True
+Promedio de turno a triage (min),16.586111111111112,16.586111111111112,16.586111111111112,True
+Promedio espera fin triage a médico (min),91.8861111111111,91.8861111111111,95.16379310344827,True

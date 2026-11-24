@@ -1,0 +1,1656 @@
+
+--- PAGINA 1 ---
+MINISTERIO DE SALUD Y PROTECCIÓN SOCIAL
+CONSIDERANDO
+Que la Resolución 5596 de 2015 tiene por objeto establecer los criterios técnicos 
+para el Sistema de Selección y Clasificación de pacientes en los servicios de 
+urgencias "Triage", para ser aplicado en Instituciones Prestadoras de Servicios de 
+Salud, en la cual, se reglamentó la metodología para la selección y clasificación de 
+pacientes que acuden a los servicios de urgencias, que permite identificar la 
+prioridad con la cual se les brindará la atención, basado en sus necesidades 
+terapéuticas y recursos disponibles, en virtud del exceso de demanda que presenta 
+dicho servicio.
+Que la mencionada Ley Estatutaria 1751 de 2015, consagra dentro de los derechos 
+de las personas, relacionados con la prestación de servicios de salud, el de recibir 
+atención oportuna en el servicio de urgencias y, en el mismo sentido, establece una 
+prohibición a la negación de los servicios de salud cuando se trate de una atención 
+de urgencias.
+En ejercicio de sus facultades legales, en especial, de las conferidas en los 
+numerales 2, 3 y 7 del artículo 173 de la Ley 100 de 1993, 42.3 y 42.5 del artículo
+42 de la Ley 715 de 2001 y los artículos 107 y 108 de la Ley 1438 de 2011,
+Por la cual se adopta la herramienta de reporte de información 
+en la atención del servicio de urgencias
+0 2 MAR ’’íW
+EL MINISTRO DE SALUD Y PROTECCIÓN SOCIAL
+Que le corresponde al Estado, conforme al artículo 5 de la Ley Estatutaria 1751 de 
+2015, entre otras obligaciones, formular y adoptar políticas de salud dirigidas a (i) 
+garantizar el goce efectivo del derecho en igualdad de trato y oportunidades para 
+toda la población, asegurando para ello la coordinación armónica de las acciones 
+de todos los agentes del Sistema, (i¡) realizar el seguimiento continuo de la evolución 
+de las condiciones de salud de la población a ló largo del curso de vida de las 
+personas; y (iii) realizar evaluaciones sobre los resultados de goce efectivo del 
+derecho fundamental a la salud, en función de sus principios y sobre forma como 
+el sistema avanza de manera razonable y progresiva en la garantía al derecho 
+fundamental de salud.
+REPUBLICA DE COLOMBIA
+v; J
+Que de conformidad con lo dispuesto por el numeral 3o del artículo 173 de ía Ley 
+100 de 1993, compete a este Ministerio expedir las normas administrativas de 
+obligatorio cumplimiento por parte de las Entidades Promotoras de Salud, las 
+Instituciones Prestadoras de Servicios de Salud y las Direcciones Territoriales de 
+Salud.
+RESOLUCIÓN NÚMERO 0)00373 DE 2026
+
+
+--- PAGINA 2 ---
+fl 2 MAR 2026 HOJA No 2
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias”
+Que el Auto 999 de 2023, al igual que el Auto 1174 de 2025 de la Honorable Corte 
+Constitucional, ratifican la urgencia de monitorear el componente de oportunidad en 
+la prestación de los servicios de salud, fundamento que sustenta la necesidad de 
+capturar datos precisos sobre el ciclo de atención y sus tiempos de espera.
+Que en seguimiento de la orden décimo sexta de la Sentencia T-760 de 2008, se 
+expidió el Auto No. 584 de 2022, donde la Corte Constitucional, analizó el grado de 
+acceso a los servicios de salud y la atención en la población sin dilaciones, y señaló 
+que “Al implementar el método triage, determinar los tiempos de espera para los 
+casos más prioritarios y establecer un reporte con respecto al triage II, tomó 
+acciones en aras de que los servicios de urgencia se prestaran con oportunidad en 
+relación con la situación médica de los usuarios. No obstante, echa de menos la 
+existencia de un registro que mida el tiempo de espera de los pacientes desde que 
+(i) ingresan a urgencia hasta que son valorados en el triage y, (ii) se cataloguen con 
+triage I hasta que sean atendidos. Lo anterior para efectos de corroborar que la 
+clasificación y la atención se hace de manera inmediata y así determinar si la 
+prestación del servicio de salud es oportuna y efectiva. Tampoco se encontró que 
+hubiera un monitoreo referente al tiempo de espera de los pacientes categorizados 
+con triage III, IV y V, esto es, usuarios cuyo estado de salud no representa una alta 
+gravedad o de extrema urgencia, pero que la falta de atención oportuna puede 
+conllevar a desmejora en su condición"
+Que, en el mencionado Auto de Seguimiento 584 de 2022, la Sala Especial de 
+Seguimiento, en relación con los servicios de urgencias, impartió la directriz de: 
+“Regular e iniciar, en un término máximo de tres meses, contados a partir de la 
+notificación de la presente providencia, un registro que permita recaudar 
+información sobre el tiempo qué sé tarda el paciente en: (a) ser clasificado en un 
+nivel de triage. El reporte deberá hacerse respecto de cada uno de los cinco niveles 
+establecidos en la Resolución 5596 de 2015; (b) ser atendido en el servicio de 
+urgencias. La medición deberá hacerse desde su ingreso y no solo a partir de su 
+valoración en triage (...), así como el suministro de procedimientos y medicamentos, 
+respecto de quienes hicieron uso del mecanismo de portabilidad; de manera que se 
+identifiquen las dificultades que enfrentan estos usuarios una vez han hecho uso del 
+mecanismo.”
+Que la Corte Constitucional a través de la Sentencia T-760 de 2008 identificó una 
+serie de fallas estructurales del Sistema General de Seguridad Social en Salud e 
+impartió dieciséis órdenes estructurales con el fin de tomar las acciones pertinentes 
+para corregir las fallas de regulación identificadas en la sentencia. Dichas fallas 
+incluyeron la fragmentación 'del sistema, fallas en el acceso a los servicios de salud, - 
+incertidumbre y desactualización en el contenido de los planes de beneficios, 
+negación de servicios y tecnologías incluidas en el entonces Plan Obligatorio de 
+Salud - POS, hoy Plan de Beneficios en.Salud - PBS, y falta de unificación del PBS.
+Que, la Resolución 1632 de 2025, proferida por este Ministerio, estableció el registro 
+de negaciones de servicios y tecnologías en salud en los Regímenes Contributivo y 
+Subsidiado y el procedimiento para el reintegro de recursos por servicios y 
+tecnologías de salud negados sin justa causa, financiados con cargo a la Unidad de 
+Pago por Capitación. Dicha resolución, que deroga la Resolución 3539 de 2019, 
+enfatiza la necesidad de contar con un registro de negaciones y un mecanismo de 
+alertas tempranas que identifique los tiempos que excedan los estándares de
+RESOLUCIÓN NÚMERO 000373 DE
+
+
+--- PAGINA 3 ---
+Que en la actualidad los sistemas de información relacionados con el servicio de 
+urgencias carecen de herramientas que permitan conocer de manera precisa los 
+tiempos de atención de los usuarios que acuden a los servicios de urgencias 
+habilitados en las Instituciones Prestadoras de Servicios de Salud del país, por lo 
+cual, se hace necesaria la adopción de una herramienta que permita recaudar
+Que la citada Circular define como prioritarios los procedimientos relacionados con 
+la derivación a la atención médica especializada (tales como pediatría, cirugía 
+general, medicina interna, entre otros), estableciendo tiempos de desempeño 
+específicos que buscan reducir las demoras en la atención en salud y garantizar la 
+transparencia y eficiencia de los actores del sistema.
+Que, por otra parte, la Ley 1581 de 2012, “Mediante la cual se dictan disposiciones 
+generales para la protección de datos personales”, en su artículo 10, literal d, señala 
+que “se prohíbe el Tratamiento de datos sensibles, excepto cuando el tratamiento 
+tenga una finalidad histórica, estadística o científica”; evento en el cual deberán 
+adoptarse las medidas conducentes para la supresión de identidad de los titulares, 
+por lo que I, se hace necesaria la información clínica de los pacientes atendidos en 
+el servicio de urgencias, con el objetivo de medir los tiempos de atención y de 
+oportunidad en la prestación de este servicio.
+Que, en desarrollo de la Fase I del régimen de transición previsto en el Artículo 8 de 
+la Resolución 2117 de 2025, este Ministerio expidió la Circular 038 de 2025, con el 
+fin de señalar los estándares de oportunidad y tiempos de desempeño para las 
+intervenciones, procedimientos y actividades en salud que serán evaluados durante 
+los primeros seis meses de implementación del MGTE.
+Que, en consecuencia, el presente acto administrativo adopta la herramienta 
+técnica operativa para ser aplicada en el servicio de urgencias en armonía con los 
+componentes de gobernanza y monitoreo del MGTE, asegurando la trazabil¡dad del 
+acceso a los servicios de salud, exigida por la Honorable Corte Constitucional.
+Que el Anexo Técnico de la citada Resolución 2117 de 2025, establece que la 
+implementación del MGTE debe enfocarse en registros detallados que permitan 
+recaudar información precisa sobre el ciclo de atención, resultando fundamental 
+medir tiempos específicos relacionados con la atención integral en el servicio de 
+urgencias.
+Que mediante la Resolución 2117 de 2025, este Ministerio adoptó el Modelo de 
+Gestión de Tiempos de Espera - MGTE, como el marco integral para dirigir, formular 
+políticas, evaluar y controlar las demoras que ocurren en la atención de salud, 
+buscando garantizar el acceso oportuno y equitativo.
+oportunidad para la prestación de servicios y la entrega de tecnologías en salud que 
+recomiende el Comité del Modelo de Gestión de Tiempos de Espera.
+Que la información recaudada mediante la herramienta de reporte del servicio de 
+urgencias, se articulará con el componente de sistemas de información del MGTE y 
+se integrará a la Bodega de Datos del SISPRO, constituyendo la fuente oficial para 
+el monitoreo de indicadores, la generación de alertas y el ejercicio de las funciones 
+de inspección, vigilancia y control.
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias”
+RESOLUCIÓN NÚMERO ggg273' DE 0,2 MAR 2026 HOJA No 3
+
+
+--- PAGINA 4 ---
+RESOLUCIÓN NÚMERO 000373 “ DE - 2026 HOJA No 4
+Que en mérito de lo expuesto,
+RESUELVE
+Plazo para enviar el archivo plano
+Desde: Hasta:
+al 1/04/2026 30/04/2026
+al 1/07/2026 31/07/2026
+al 1/10/2026 31/10/2026
+al 1/01/2027 31/01/2027
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias”
+Artículo 2. Ámbito de aplicación. Las disposiciones contenidas en la presente 
+Resolución aplican a las Instituciones Prestadoras de Servicios de Salud - IPS, que 
+tengan habilitado o habiliten el servicio de urgencias, incluidas las pertenecientes a 
+los regímenes de excepción.
+información sobre los tiempos de atención en dicho servicio desde el ingreso del 
+paciente.
+Artículo 4. Periodo de reporte y plazos para el envío de información. Las 
+entidades obligadas a remitir la información de acuerdo con lo dispuesto en el 
+artículo anterior, deberán realizar trimestralmente el reporte a través de la 
+Plataforma de Intercambio de Información- PISIS, del Sistema Integral de 
+Información de la Protección Social-SISPRO de este Ministerio, en las fechas que 
+se relacionan a continuación:
+Artículo 1. Objeto. La presente resolución tiene por objeto adoptar la herramienta 
+de medición de los tiempos de atención a usuarios en los servicios de urgencias de 
+las Instituciones Prestadoras de Servicios de Salud- IPS, que permita tener la 
+trazabil¡dad de atención en este servicio, desde el ingreso del paciente hasta su 
+egreso, conforme lo establecido en el Anexo Técnico que hace parte integral de la 
+presente resolución. Así mismo, con la presente se da cumplimiento al numeral 
+segundo del ordinal segundo del Auto 1174 de 2025 y demás providencias judiciales 
+sobre la materia emitidas por la Sala Especial de Seguimiento a la Sentencia T- 760 
+de 2008.
+Artículo 3. De la obligación de reportar la información y de las 
+responsabilidades de las Instituciones Prestadoras de Servicios de Salud. Las 
+Instituciones Prestadoras de Servicios de Salud-IPS, deberán reportar la 
+información de su competencia contenida en el Anexo Técnico que hace parte 
+integral de la presente resolución, a través de la Plataforma de Intercambio de 
+Información - PISIS del Sistema Integral de Información de la Protección Social - 
+SISPRO de este Ministerio.
+Periodo de reporte de la 
+Información
+Fecha de Corte
+Desde 01/01/2026
+31/03/2026________
+Desde 01/04/2026
+30/06/2026________
+Desde 01/07/2026
+30/09/2026________
+Desde 01/10/2026
+31/12/2026
+
+
+--- PAGINA 5 ---
+RESOLUCIÓN NÚMERO 000373 de,( ,0,2 MAR 2026 HOJA No 5
+Y sucesivamente:
+Artículo 8. Salidas de información a partir del reporte para el seguimiento al 
+tiempo de espera en las fases de atención en el servicio de urgencias. El 
+Ministerio de Salud y Protección Social elaborará y dispondrá salidas de información 
+estadística predefinida para comportamientos, tendencias e indicadores y los 
+pondrá a disposición tanto de los destinatarios de la presente resolución, como de 
+la ciudadanía en general, mediante los canales de que trata el artículo anterior.
+Artículo 7. Disponibilidad de la información. Los canales digitales y electrónicos 
+de los que dispondrá el Ministerio de Salud y Protección Social para facilitar el 
+acceso, consulta y difusión de la información a la que se refiere el presente acto 
+administrativo, serán los siguientes:
+Continuación de la Resolución "Por medio de la cual 
+información de atención de urgencias"
+Primer día calendario del 
+primer mes a reportar al 
+último día calendario del 
+último mes a reportar
+Primer día calendario del 
+siguiente mes de la fecha 
+de corte de la información 
+a reportar
+Último día calendario del 
+siguiente mes de la fecha 
+de corte de la información 
+a reportar
+se adopta la herramienta de reporte de
+Artículo 6. Integración de datos al SISPRO. Los datos consolidados a partir del 
+aplicativo de reporte de información para el seguimiento a los tiempos de espera 
+para las fases de atención en el servicio de urgencias, se integrarán por medio de 
+las herramientas, estructuras y procesos que para tal fin disponga el SISPRO y 
+estarán almacenados en la Bodega de Datos del SISPRO, donde se integrarán, 
+complementarán y dispondrán para los análisis y estudios que requiera el país.
+Artículo 5. Tratamiento de la información. Las entidades obligadas a reportar la 
+información o que tengan acceso a la consulta de la misma, serán responsables del 
+cumplimiento del régimen de protección de datos personales y demás aspectos 
+relacionados con el tratamiento de la información que les sea aplicable, conforme a 
+lo establecido en la Ley 1581 de 2012, la Ley 1712 de 2014, el Decreto 1377 de 
+2013, incluido en el Capítulo 25 del Título 2 del Libro 2 de la Parte 2 del Decreto 
+1074 de 2015 y demás normas que las modifiquen o sustituyan.
+7.1 Sitio web del SISPRO: permite hacer las consultas de información más 
+frecuentemente buscadas.
+7.2Sitios web para consultas predefinidas: permite acceder a consultas de datos 
+e información específica.
+7.3Sitios web temáticos: dispone de consulta de datos e información 
+correspondiente a los Registros, Observatorios y Sistemas de Seguimiento en 
+Salud-ROSS.
+7.4Cubos en línea: permite hacer consultas dinámicas de datos e información 
+integrada al Sistema de Gestión de Datos del Sistema Integral de Información 
+de la Protección Social-SISPRO.
+7.5Repositorio Institucional Digital-RID: permite acceder a la información 
+bibliográfica y documentos electrónicos, incluyendo la documentación 
+relacionada con las fuentes de información, bases de datos e indicadores 
+epidemiológicos y demográficos.
+7.6Tablero de Control del MGTE: Permitirá el seguimiento en tiempo real de 
+alertas, alarmas, respuestas institucionales y acciones de mejora relacionadas 
+con los tiempos de atención, de acceso restringido a las autoridades 
+competentes, de que trata el artículo 16 de la Resolución 1632 de 2025.
+
+
+--- PAGINA 6 ---
+Artículo 9. Indicadores generados a partir del reporte de información para el 
+seguimiento al tiempo de espera en las fases de atención en el servicio de 
+urgencias. El Ministerio de Salud y Protección Social publicará y mantendrá 
+actualizado el catálogo y las fichas de los indicadores trazadores y las estimaciones 
+de los indicadores disponibles a partir del reporte. Lo anterior constituirá una única 
+fuente de información para las entidades del SGSSS y los organismos de 
+inspección, vigilancia y control, en lo que respecta al reporte de información para el 
+seguimiento al tiempo de espera en las fases de atención en el servicio de 
+urgencias.
+Continuación de la Resolución "Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+Artículo 11. Certificación de la información. El representante legal de la 
+Institución Prestadora de Servicios de Salud - IPS, certificará la veracidad de la 
+información reportada trimestralmente mediante la firma digital anexada en la 
+transferencia electrónica de remisión, de acuerdo con lo definido por el Ministerio 
+de Salud y Protección Social.
+Artículo 12. Transitoriedad. Para garantizar la adecuación técnica y operativa de 
+las Instituciones Prestadoras de Servicios de Salud - IPS y su debida articulación 
+con el Modelo de Gestión de Tiempos de Espera -MGTE, adoptado por la 
+Resolución 2117 de 2025, el reporte de información definido en el presente acto 
+administrativo, se realizará de manera gradual de acuerdo con el siguiente 
+cronograma:
+Artículo 10. Resultados del reporte de información para el seguimiento al 
+tiempo de espera para las fases de atención en el servicio de urgencias. La 
+información sobre los resultados del monitoreo de la calidad en salud que se 
+disponga en el Sistema Integral de Información de la Protección Social - SISPRO, 
+constituirá insumo para el ejercicio de las funciones de inspección, vigilancia y 
+control por parte de las autoridades competentes.
+12.2 Fase II: Implementación Progresiva: En articulación con la Fase II del 
+MGTE, entre el 17 de abril y el 16 de octubre de 2026, las IPS que tengan 
+habilitado el servicio de urgencias, iniciarán la transmisión obligatoria de 
+archivos planos bajo el estándar definido en el Anexo Técnico de la presente 
+resolución, de acuerdo con los periodos de reporte y plazos de envío de 
+información definidos en el artículo 4 de la presente resolución. Durante este 
+periodo se validarán operacionalmente los tiempos de referencia y se ajustarán 
+las herramientas tecnológicas de soporte.
+12.3 Fase III: Adopción Total y Estándares: Las IPS que tengan habilitado el 
+servicio de urgencias, en consonancia con la Fase III del MGTE, desde el mes 
+de noviembre de 2026, iniciarán el reporte obligatorio. A partir de esta fase, la 
+información reportada activará de manera plena los sistemas de monitoreo y 
+las alertas institucionales por inoportunidad en la atención de urgencias.
+12.1 Fase I: Alineación Técnica y Capacitación: El Ministerio de Salud y 
+Protección Social, entre marzo y el 16 de abril de 2026 (en concurrencia con la 
+Fase I del MGTE definida en el numeral 8.1 de la Resolución 2117 de 2025), 
+iniciará el proceso de pruebas y capacitación para las IPS que tengan habilitado 
+el servicios de urgencias, para la validación de datos de prueba para el reporte 
+en la Plataforma de Intercambio de Información-PISIS del Sistema Integral de 
+Información de la Protección Social-SISPRO.
+RESOLUCIÓN NÚM ero 000373’ Ó 2 MAR —6 H0JA No -
+
+
+--- PAGINA 7 ---
+RESOLUCIÓN NÚMERO Q00373
+)
+Dada en la ciudad de Bogotá, D.C.
+PUBLÍQUESE Y CÚMPLASE
+Artículo 13. Vigencia. Esta resolución entrará a regir a partir de la fecha de su 
+expedición.
+Firmado 
+.... digitalmenie por
+Jaime Hernán
+Urrego Rodríguez
+D,E..Ü2MAR 2026 HOJA No 7
+0 2 MAR 2026
+GUILLERMO ALFONSO JARAMILLO MARTÍNEZ
+Ministro de Salud y Protección Social
+Firmado 
+; drgiialmani»
+• L3 por David Scoll
+Jervis Jalaba
+Parágrafo 2. El Ministerio de Salud y Protección Social brindará la asistencia 
+técnica necesaria para la adecuada autenticación y cargue de archivos en la 
+plataforma PISIS.
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+Aprobó:
+Viceministro de Salud Pública y Prestación de Servicios- Jaime Hernán Urrego Rodríguez 
+Viceministro de Protección Social- Luis Alberto Martínez Saldarriaga .. .....
+Oficina de Calidad- Ana Milena Montes Cruz
+Oficina de tecnología de la Información y la Comunicación- Didier Aníbal Beltrán Cadena 
+Dirección de Prestación de servicios y Atención Primaria- David Scott Jervis Jalabe 
+Director Jurídico (E)-Rodolfo Enrique Salas Figueroa
+*3^, 4-a «jdigitalmeme
+/ por Rodolfo
+$«las
+Hgud'Oí
+Parágrafo 1. Durante los periodos de transición aquí previstos, las IPS que no 
+hayan iniciado el reporte definido en el Anexo Técnico de la presente resolución, 
+deberán mantener actualizados sus registros internos de tiempos de atención 
+(ingreso, triage, consulta y egreso) para efectos de las funciones de inspección, 
+vigilancia y control.
+
+
+--- PAGINA 8 ---
+. i
+ANEXO TÉCNICO
+El presente anexo técnico se compone de tres capítulos:
+CAPÍTULO 1.
+ESTRUCTURA Y ESPECIFICACIÓN DE LOS ARCHIVOS
+ESTRUCTURA Y ESPECIFICACIÓN DEL NOMBRE DEL ARCHIVOa.
+Descripción Requerido
+TOE 3 Si
+Tipo de fuente 195 3 Si
+URO 3 Si
+Fecha de Corte AAAAMMDD 8 Si
+NI Si2
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias”
+Tema de 
+información
+Módulo de 
+información
+Componente 
+del nombre 
+del archivo
+1. ESTRUCTURA Y ESPECIFICACIÓN DE LOS ARCHIVOS.
+2. CARACTERÍSTICAS DE LOS ARCHIVOS PLANOS.
+3. PLATAFORMA PARA EL ENVÍO DE ARCHIVOS.
+REPORTE DE INFORMACION DE TIEMPO PROMEDIO DE ESPERA PARA LA 
+ATENCIÓN INTEGRAL EN EL SERVICIO DE URGENCIAS
+Valores 
+permitidos o 
+formato
+Ó1 MAR 2026 H0JA No -
+Tipo de 
+identificación 
+de la entidad 
+reportadora
+Longitud 
+fija
+El nombre de los archivos del reporte de información para el seguimiento al 
+tiempo de espera para las fases de atención en el servicio de urgencias debe 
+ser enviada por las Instituciones Prestadoras de Servicios de Salud - IPS, 
+cumpliendo el siguiente estándar:
+Identificador del módulo 
+de información TGE: 
+Triage_______________
+IPS_________________
+Tema de información 
+Reporte de información 
+para el seguimiento al 
+tiempo de espera para 
+las fases de atención 
+por Urgencias________
+Fecha de corte de la 
+información reportada, 
+corresponde al último 
+día calendario del 
+periodo de información 
+reportada (mes)______
+Tipo de identificación de 
+la entidad reportadora 
+de la información. Se 
+debe especificar NI 
+correspondiente al tipo 
+de identificación NIT
+RESOLUCIÓN NÚMERO QQQ3731 DÉ
+
+
+--- PAGINA 9 ---
+2026 HOJA No 9
+Descripción Requerido
+999999999999 12 Si
+de
+C99 3 Si
+.txt 4 Si
+NOMBRE DEL ARCHIVO
+nombre del Archivo Longitud
+TGE195URGAAAAMMDDNI999999999999O99.txt 38
+b. CONTENIDO DEL ARCHIVO
+Tipo 3 Obligatorio
+Extensión del 
+archivo
+El archivo de la información denominado “Reporte de información para el 
+seguimiento al tiempo de espera para las fases de atención en el servicio de 
+urgencias" está compuesto por un único registro de control (Registro Tipo 1) 
+utilizado para identificar la entidad fuente de la información y varios tipos de registros 
+de detalle numerados a partir del Registro Tipo 2 que contienen la información 
+solicitada así:
+Consecutivo 
+del archivo
+Número de 
+identificación 
+de la entidad 
+reportadora
+Componente 
+del nombre 
+del archivo
+Valores 
+permitidos o 
+formato
+Longitud 
+fija
+RESOLUCIÓN NÚMERO QQ0373 . DE , Q2 MAR
+Reporte
+Obligatorio
+Obligatorio
+Registro
+Tipo 1
+Tipo 2
+Tipo de Archivo 
+Reporte de 
+información para el 
+seguimiento al 
+tiempo de espera 
+para las fases de 
+atención en el 
+servicio de 
+Urgencias
+Descripción_______________________________
+Registro de Control_________________________
+Registro de detalle de caracterización del usuario 
+Registro de detalle de tiempo promedio para la 
+atención en urgencias 
+Número de NIT de la 
+entidad reportadora, sin 
+dígito de verificación. 
+Se debe usar el carácter 
+cero de relleno a la 
+izquierda de ser 
+necesario para 
+completar el tamaño del 
+campo.______________
+Se debe usar el prefijo 
+C que indica el 
+consecutivo del archivo 
+en el periodo de reporte 
+y a continuación el 
+número de consecutivo 
+usando el carácter cero 
+de relleno a la izquierda 
+Extensión de archivo 
+plano
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+
+
+--- PAGINA 10 ---
+Cada registro está conformado por campos, los cuales van separados por pipe (|)
+b.1. REGISTRO TIPO 1 - REGISTRO DE CONTROL
+No. Tipo Valores permitidos Requerido
+Si0 1 N
+1 12 A Si
+2 10 F Si
+3 10 F Si
+4 5 N Si
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias”
+Este registro es obligatorio. Es el primer registro que debe aparecer en los archivos 
+enviados:
+Mediante el Registro Tipo 2, las IPS reportan el detalle de la información de 
+caracterización del usuario, de las personas que fueron atendidas en el servicio 
+de urgencias en el periodo a reportar. Los registros se identifican de manera única 
+mediante los campos: 2. Tipo de identificación del usuario y 3. Número de 
+identificación.
+b.2 REGISTRO TIPO 2 - REGISTRO DE DETALLE DE CARACTERIZACIÓN DEL 
+USUARIO
+RESOLUCIÓN NÚMERO 000373 DE■' ^2 MAR 2026 HOJA No 10
+Tipo de 
+registro
+Fecha inicial 
+del periodo de 
+información 
+reportada
+Número total 
+de registros de 
+detalle 
+contenidos en 
+el archivo
+Fecha final del 
+periodo de 
+información 
+reportada
+Nombre del 
+campo
+Longitud 
+máxima 
+del campo
+Código de 
+habilitación de 
+la IPS
+1: Valor que significa que es 
+el registro de control_______
+Código de habilitación de la 
+IPS (REPS) que realiza el 
+servicio (Código de sede 
+más número de sede)______
+En formato AAAA-MM-DD. 
+Debe corresponder a la 
+fecha de inicio del período de 
+información reportada. 
+Ejemplo de fecha Válida: 
+2023-01-01_______________
+En formato AAAA-MM-DD. 
+Debe corresponder a la 
+fecha final del periodo de 
+información reportada y debe 
+concordar con la fecha de 
+corte del nombre del archivo. 
+Último día calendario del 
+mes o periodo que se está 
+reportando.
+Ejemplo de fecha Válida: 
+2023-06-30
+Debe corresponder a la 
+cantidad total de registros 
+detalle tipo 2 y 3 contenidos 
+en el archivo
+
+
+--- PAGINA 11 ---
+No. Tipo Valores permitidos Requerido
+0 1 N Si
+1 10 N Si
+2 2 A Si
+3 16 A Si
+4 1 N Si
+5 1 N Si
+Responsable 
+de pago de la 
+atención
+Tipo de 
+identificación 
+del usuario.
+Número de 
+identificación
+Consecutivo 
+de registro
+Tipo de 
+registro
+Régimen de 
+afiliación del 
+usuario
+Nombre del 
+campo
+Longitud 
+máxima 
+del 
+campo
+1= Contributivo
+2= Excepción
+3= No asegurado
+4= Otros Regímenes 
+Especiales de medicina 
+prepagada o planes 
+complementarios de salud
+referencia 
+en 
+donde 
+valores
+1= SOAT
+2= SGSS
+3= ARL
+Corresponde al código del 
+Régimen de afiliación del 
+usuario. Los valores 
+permitidos son:
+2: Valor que significa que es 
+el registro de detalle 
+Caracterización del usuario 
+Número consecutivo de 
+registros de detalle dentro del 
+archivo. Inicia la numeración 
+en 1 para el primer registro de 
+detalle y va incrementando de 
+1 en 1, hasta el final del 
+archivo.___________________
+Corresponde al código del tipo 
+de documento del usuario.
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+Ver tabla de
+TipolDPNconMS 
+web.sispro.gov.co 
+encontrará los 
+permitidos, modificados, 
+adicionados o que sustituyan 
+los mencionados en este 
+campo____________________
+Número de identificación del 
+usuario, de acuerdo con el tipo 
+de identificación del campo 
+anterior.___________________
+Corresponde al responsable 
+del pago de la atención en el 
+servicio de urgencias. Los 
+valores permitidos son:
+RESOLUCIÓN NÚMERO DE. Q 2 MAfí 2026 HOJA No 1 1
+
+
+--- PAGINA 12 ---
+• Q 2 MAR 20?6 hoja No
+No. Tipo Valores permitidos Requerido
+6 6 A No
+7 Edad 3 N Si
+8 1 N Si
+9 Sexo 1 A Si
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias”
+Unidad de 
+medida de la 
+edad
+Nombre del 
+campo
+Longitud 
+máxima 
+del 
+campo
+5= Especial
+6= Subsidiado
+Se refiere a la edad del usuario en 
+números enteros.
+referencia 
+en 
+donde 
+valores
+referencia 
+en 
+donde
+Código de la 
+EAPB del 
+usuario
+referencia 
+en 
+donde 
+valores
+Si el usuario es no asegurado, 
+no registrar.
+Corresponde al código del sexo 
+biológico. Ver tabla de referencia 
+Sexo en web.sispro.gov.co 
+donde encontrará los valores 
+permitidos,modificados,
+Ver tabla de 
+UnidadMedidaEdad 
+web.sispro.gov.co 
+encontrará los valores permitidos, 
+modificados, adicionados o que 
+sustituyan los mencionados en 
+este campo
+RESOLUCIÓN NÚMERO 0()0373
+Ver tabla de
+SGDRegimenNomina
+web.sispro.gov.co 
+encontrará los 
+permitidos, modificados, 
+adicionados o que sustituyan 
+los mencionados en este 
+campo._____________________
+Corresponde al código 
+signado a la EAPB por la 
+entidad competente. Por favor 
+no diligenciar cuando el 
+usuario que accede al servicio 
+de agencias sea no 
+asegurado.
+Ver tabla de 
+CodiqoEAPByNit 
+web.sispro.gov.co 
+encontrará los 
+permitidos, modificados, 
+adicionados o que sustituyan 
+los mencionados en este 
+campo.
+
+
+--- PAGINA 13 ---
+No. Tipo Valores permitidos Requerido
+No. Tipo Valores permitidos Requerido
+0 1 N Si
+1 10 N Si
+2 2 A Si
+16 A Si3
+b.3 REGISTRO TIPO 3 - REGISTRO DE DETALLE DE TIEMPO PROMEDIO PARA 
+LA ATENCIÓN EN EL SERVICIO DE URGENCIAS
+Continuación de la Resolución “Por medio de la cual 
+información de atención de urgencias"
+Tipo de 
+registro
+Consecutivo 
+de registro
+Número de 
+identificación
+Nombre del 
+campo
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+adicionados o que sustituyan los 
+mencionados en este campo.
+referencia 
+en 
+i donde 
+valores
+Mediante el Registro Tipo 3, las IPS reportan el detalle de la información del tiempo 
+promedio de espera para la atención en el servicio de urgencias. Se debe 
+reportar un Registro Tipo 3 por cada usuario que ingresa al servicio de urgencias. 
+Los registros se identifican de manera única mediante los campos: 2. Tipo de 
+identificación del usuario, 3. Número de identificación y 4. Fecha y hora de ingreso 
+a la IPS, por lo tanto, no deben repetirse dentro del archivo.
+Tipo de 
+identificación 
+del 
+usuario.
+Longitud 
+máxima 
+del 
+campo
+se adopta la herramienta de reporte de
+RESOLUCIÓN NÚMERO 000373 
+ i'.
+Ver tabla de i
+TipolDPNconMS
+web.sispro.gov.co 
+encontrará 
+permitidos, 
+adicionados
+sustituyan los mencionados
+en este campo. _________
+Número de identificación 
+del usuario
+DE, , W MAR 2°26 HOJA No 13
+3: Valor que significa que es 
+el registro de detalle Tiempo 
+Promedio para la Atención 
+en Urgencias____________
+Número consecutivo de 
+registros detalle dentro del 
+archivo. Continúa la 
+numeración en el siguiente 
+consecutivo en que terminó 
+el anterior registro de detalle 
+y va incrementando de 1 en 
+1 hasta el final del archivo 
+Corresponde al código del 
+tipo de documento del 
+usuario.
+los 
+modificados, 
+o que
+
+
+--- PAGINA 14 ---
+RESOLUCIÓN NÚMERO Q00373' DE Ó 2 MAR 2026 HOJA No 14
+No. Tipo Valores permitidos Requerido
+4 16 F Si
+5 16 F Si
+Los valores permitidos son
+6 1 N Si
+7 16 F Si
+8 A4 Si
+la
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias”
+Clasificación 
+de Triage
+Fecha y hora 
+de atención 
+en consulta 
+médica del 
+servicio de 
+urgencias 
+posterior al 
+Triage
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+1= Triage I 
+2= Triage II 
+3= Triage III 
+4= Triage IV 
+5= Triage V
+En formato AAAA-MM-DD- 
+HH:MM
+Corresponde al código de 
+la clasificación de Triage.
+relacionado 
+laborales, 
+diagnóstico
+En formato AAAA-MM-DD- 
+HH:MM
+En formato AAAA-MM-DD- 
+HH:MM
+Diagnóstico 
+principal de la 
+consulta 
+médica en el 
+servicio de 
+urgencias 
+posterior al 
+Triage (CIE- 
+10)
+el
+y
+Fecha y hora 
+de ingreso del 
+usuario a la 
+IPS_________
+Fecha y hora 
+de 
+clasificación 
+de Triage
+Ver tabla de referencia
+CIE10 en web.sispro.gov.co 
+donde encontrará los
+Incluir el diagnóstico 
+principal y las otras 
+afecciones o
+problemas relacionados con 
+la afección principal de 
+acuerdo con la CIE-10. 
+Para el caso de un evento 
+con riesgos 
+incluir el 
+asociado 
+referido a los capítulos XIX, 
+XX y XXI
+relacionados con los 
+códigos T, U, V y Z de la 
+CIE-10 que
+corresponde a la causa 
+externa por la cual se 
+solicita la atención.
+
+
+--- PAGINA 15 ---
+RESOLUCIÓN NÚMERO 000373
+Y
+No. Tipo Valores permitidos Requerido
+9 1 N Si
+10 16 F No
+11 16 F No
+12 6 A No
+los
+Interconsulta 
+con 
+especialista 
+en el servicio 
+de urgencias 
+realizado 
+después de la 
+atención por 
+consulta 
+médica
+Fecha y hora 
+de la solicitud 
+de la primera 
+atención 
+(interconsulta) 
+con 
+especialista.
+El paciente 
+requirió 
+atención por 
+interconsulta 
+en el servicio 
+de urgencias 
+o remisión a 
+otra IPS
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado interconsulta.
+Corresponde a la fecha y 
+hora en la que fue efectiva 
+la interconsulta
+En formato AAAA-MM-DD- 
+HH:MM
+En formato AAAA-MM-DD- 
+HH:MM
+sustituyan 
+en
+1= Interconsulta a 
+especialista
+2= Remisión a otra IPS
+3= Hospitalización
+4= Alta o egreso
+Fecha y hora 
+de atención 
+(interconsulta) 
+con 
+especialista.
+en 
+donde 
+valores 
+modificados, 
+o que 
+sustituyan los mencionados 
+en este campo.
+valores permitidos, 
+modificados, adicionados o 
+que sustituyan los 
+mencionados en este 
+campo__________________
+Corresponde al código de la 
+ruta que tuvo el paciente 
+después de realizada la 
+consulta médica. Los 
+valores permitidos son:
+Continuación de la Resolución "Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado interconsulta.
+Corresponde al código 
+CUPS de acuerdo con el 
+tipo de interconsulta por 
+especialista en el servicio 
+de urgencias (Códigos 
+Cups capítulo 8904)
+Ver tabla de referencia
+CUPSRips
+web.sispro.gov.co 
+encontrará
+permitidos, 
+adicionados
+, DE .02 MAR 2026 H0JA No 15
+
+
+--- PAGINA 16 ---
+No. Tipo Valores permitidos Requerido
+13 4 A No
+14 16 F No
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias’’
+Fecha y hora 
+de solicitud de 
+remisión
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado remisión.
+En formato AAAA-MM-DD- 
+HH:MM
+sustituyan 
+en
+con 
+incluir
+el
+y
+Diagnóstico 
+principal de la 
+interconsulta 
+con 
+especialista 
+en el servicio 
+de urgencias 
+realizado 
+después de la 
+atención por 
+consulta 
+médica (CIE- 
+10)
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado interconsulta.
+Corresponde a la fecha y 
+hora en la que se realizó la 
+solicitud de remisión
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado interconsulta.
+RESOLUCIÓN NÚMERO Q00373 ' DE ' MAR 2026 HOJA No 16
+Ver tabla de referencia 
+CIE10 en web.sispro.gov.co 
+donde encontrará los 
+valores permitidos, 
+modificados, adicionados o 
+que sustituyan los 
+mencionados en este 
+campo.
+Incluir el diagnóstico 
+principal y las otras 
+afecciones o
+problemas relacionados con 
+la afección principal de 
+acuerdo con la CIE-10. 
+Para el caso de un evento 
+relacionado con riesgos 
+laborales, incluir el 
+diagnóstico 
+asociado referido a los 
+capítulos XIX, XX y XXI 
+relacionados con los 
+códigos T, U, V y Z de la 
+CIE-10 que
+corresponde a la causa 
+externa por la cual se 
+solicita la atención.
+
+
+--- PAGINA 17 ---
+,02 MAR 2026 HOJA No 17
+No. Tipo Valores permitidos Requerido
+la
+15 16 F No
+16 4 A No
+17 1 N Si
+1= Si 
+2=No
+El paciente 
+requirió la 
+realización de 
+procedimiento 
+s en el 
+servicio de 
+urgencias
+Fecha y hora 
+de remisión 
+efectiva
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+En formato AAAA-MM-DD- 
+HH:MM
+sustituyan 
+en
+Diagnóstico 
+principal 
+relacionado 
+con la 
+remisión 
+realizada en 
+el servicio de 
+urgencias 
+(CIE-10)
+RESOLUCIÓN NÚMERO; QQ()373 DE
+__________ _______________________________ . I ►
+relacionado 
+laborales, 
+diagnóstico 
+referido a los capítulos XIX, 
+XX y XXI relacionados con 
+los códigos T, U, V y Z de la 
+CIE-10 que corresponde a 
+la causa externa por la cual 
+se solicita la atención.
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado remisión.______
+Incluir las otras afecciones o 
+problemas relacionados con 
+la afección principal de 
+acuerdo con la CIE-10. 
+Para el caso de un evento 
+con riesgos 
+incluir el 
+asociado
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+Ver tabla de referencia 
+CIE10 en web.sispro.gov.co 
+donde encontrará los 
+valores permitidos, 
+modificados, adicionados o 
+que sustituyan los 
+mencionados en este 
+campo.
+Corresponde a la fecha y 
+hora en la que el paciente 
+egresó del servicio de 
+urgencias hacia 
+institución de referencia
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado remisión.______
+¿El paciente requirió la 
+realización de
+procedimientos en el 
+servicio de urgencias? Los 
+valores permitidos son:
+
+
+--- PAGINA 18 ---
+2026 HOJA No 18
+0'2 MAR
+No. Tipo Valores permitidos Requerido
+18 16 F No
+19 16 F No
+CUPS
+de
+20 6 A No
+21 1 N Si
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+El paciente 
+requirió 
+prescripción 
+y/o 
+administración
+Procedimiento 
+principal 
+realizado en 
+el servicio de 
+urgencias
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado realización de 
+procedimientos.
+referencia 
+en 
+i donde 
+valores
+el 
+urgencias 
+capítulo
+requirió 
+y/o 
+de
+Fecha y hora 
+de solicitud 
+del primer 
+procedimiento 
+en el servicio 
+de urgencias
+Fecha y hora 
+de realización 
+de 
+procedimiento 
+s en el 
+servicio de 
+urgencias
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado la realización de 
+procedimientos. 
+al
+En formato AAAA-MM-DD- 
+HH:MM
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado realización de 
+procedimientos.__________
+En formato AAAA-MM-DD- 
+HH:MM
+los
+modificados,
+o que
+Corresponde al código 
+del procedimiento 
+principal realizado en 
+de 
+Cups
+RESOLUCIÓN NÚMERO 000373 1ÓÉ !*
+servicio 
+(Códigos 
+8904) 
+Ver tabla 
+CUPSRips 
+web.sispro.gov.co 
+encontrará 
+permitidos, 
+adicionados 
+sustituyan los mencionados 
+en este campo. Dicho 
+procedimiento deberá 
+corresponder a la 
+tecnología en salud que 
+tenga mayor relación causal 
+con el diagnóstico principal 
+(Campos 8, 13 o 16) y que 
+haya sido determinante 
+para la definición de la 
+conducta del paciente 
+(Campo 29).
+El paciente 
+prescripción 
+administración 
+medicamentos en el servicio
+
+
+--- PAGINA 19 ---
+O 2 MAR 2026 HOJA No 19
+No. Tipo Valores permitidos Requerido
+22 16 F No
+23 16 F No
+24 6 A No
+1= Si
+2= No
+Medicamento 
+principal 
+prescrito y 
+administrado 
+en el servicio 
+de urgencias
+de 
+medicamentos 
+en el servicio 
+de urgencias
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+de urgencias? Los valores' 
+permitidos son: ,
+En formato AAAA-MM-DD- 
+HH:MM
+sustituyan 
+en
+Fecha y hora 
+de 
+prescripción 
+de 
+medicamentos 
+en el servicio 
+de urgencias 
+Fecha y hora 
+de la 
+administración 
+de 
+medicamentos 
+en el servicio 
+de urgencias
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado prescripción de 
+medicamentos.___________
+En formato AAAA-MM-DD- 
+HH:MM
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+RESOLUCIÓN NÚMERO 000373 DE
+•_________ - <
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado la prescripción 
+de medicamentos.________
+Corresponde al código DCI- 
+Expediente de la tabla de 
+referencia Sispro para 
+MIPRES de acuerdo con el 
+tipo de medicamento 
+administrado en el servicio 
+de urgencias
+Ver tabla de referencia 32 
+EXPEDIENTE -DCI, en, 
+https://www. sispro. gov.co/c 
+entral-prestadores-de- 
+servicios/Pages/MIPRES.a 
+spx donde se encontrarán 
+los valores permitidos, 
+modificados, adicionados o 
+que sustituyan los 
+mencionados en este 
+campo.
+El registro es obligatorio 
+cuando el paciente haya 
+necesitado prescripción de 
+medicamentos. El
+medicamento registrado 
+corresponderá al de mayor 
+impacto clínico en la 
+estabilización del paciente o 
+que esté directamente 
+vinculada al diagnóstico que
+
+
+--- PAGINA 20 ---
+No. Tipo Valores permitidos Requerido
+25 1 N Sí
+26 16 F No
+27 16 F No
+28 6 NoA
+los
+1= Si 
+2=No
+En formato AAAA-MM-DD- 
+HH:MM
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+Fecha y hora 
+de realización 
+de la ayuda 
+diagnostica en 
+el servicio de 
+urgencias
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+En formato AAAA-MM-DD- 
+HH:MM
+Ayuda 
+diagnóstica 
+principal 
+realizada en 
+el servicio de 
+urgencias
+El paciente 
+requirió 
+ordenamiento 
+de ayudas 
+diagnósticas 
+(laboratorio 
+clínico, 
+imágenes, 
+etc) en el 
+servicio de 
+urgencias 
+Fecha y hora 
+de 
+ordenamiento 
+de la ayuda 
+diagnóstica 
+principal 
+(laboratorio 
+clínico, 
+imágenes 
+diagnóstica 
+etc.) en el 
+servicio de 
+urgencias
+El registro es obligatorio 
+cuando el paciente requirió 
+ordenamiento de apoyos 
+diagnósticos.
+motivó la conducta final 
+(Campo 29).
+referencia 
+en 
+i donde 
+valores 
+modificados, 
+o que 
+sustituyan los mencionados 
+en este campo
+RESOLUCIÓN NÚMERO 000373 ‘DE MAR 2026 H0JA No
+¿El paciente requirió 
+ordenamiento de ayudas 
+diagnósticas en el servicio 
+de urgencias? Los valores 
+permitidos son:
+El registro es obligatorio 
+cuando el paciente requirió 
+la realización de ayudas 
+diagnósticas.____________
+Corresponde al código 
+CUPS de acuerdo con el 
+tipo de ayuda diagnóstica 
+realizada en el servicio de 
+urgencias (Códigos Cups 
+capítulo 8904) 
+Ver tabla de i 
+CUPSRips 
+web.sispro.gov.co 
+encontrará 
+permitidos, 
+adicionados
+
+
+--- PAGINA 21 ---
+RESOLUCIÓN NÚMERO ,000373 RE 0 2 MAR 2026 H0JA No11
+No. Tipo Valores permitidos Requerido
+en
+29 1 N sala Side
+sala deen
+30 16 F No
+31 16 F Si
+32 1 A Si
+Estado de 
+egreso del 
+usuario
+Nombre del 
+Campo
+Longitud 
+máxima 
+del 
+campo
+El paciente 
+requirió 
+definición de 
+conducta en 
+el servicio de 
+urgencias
+Fecha y hora 
+de la 
+definición de 
+conducta en 
+el servicio de 
+urgencias
+Fecha y hora 
+de egreso del 
+servicio de 
+urgencias
+El registro es obligatorio 
+cuando el paciente requirió 
+definición de conducta en el 
+servicio de urgencias.
+En formato AAAA-MM-DD- 
+HH:MM
+El registro es obligatorio
+Corresponde al código del 
+estado de egreso del 
+usuario. Los valores 
+permitidos son:
+En formato AAAA-MM-DD- 
+HH:MM
+o 
+servicio
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias”
+El registro es obligatorio 
+cuando el paciente tuvo 
+ordenamiento de ayudas 
+diagnósticas y corresponde 
+al estudio (CUPS) que haya 
+sido determinante para la 
+definición de la conducta del 
+paciente (Campo 29) o que 
+guarde mayor relación 
+causal con el diagnóstico 
+principal reportado en las 
+fases previas.____________
+¿El paciente requirió 
+definición de conducta en el 
+servicio de urgencias? Los 
+valores permitidos son:
+1- Observación 
+urgencias
+2- Atención en el ambiente 
+de transición
+3- Atención en 
+partos
+4- Atención 
+cirugía
+5- Hospitalización
+6- Manejo ambulatorio
+7- Salida voluntaria 
+abandonó el 
+antes de ser atendido
+
+
+--- PAGINA 22 ---
+resolución número 000373 02 MAR 2026 HOJA No 22
+No. Tipo Valores permitidos Requerido
+CAPÍTULO 2.
+CARACTERÍSTICAS DE LOS ARCHIVOS PLANOS
+a.
+b.
+c.
+d.
+f.
+g-
+h.
+Los archivos deben ser tipo texto y cumplir con las siguientes especificaciones 
+técnicas:
+Nombre del. 
+Campo
+Longitud 
+máxima 
+del 
+campo
+1- Vivo
+2- Muerto
+Ver tabla de referencia 
+RipsEstadoSalida en 
+web.sispro.gov.co donde 
+encontrará los valores 
+permitidos, modificados, 
+adicionados o que 
+sustituyan los mencionados 
+en este campo
+En el anexo técnico de los archivos, el tipo de dato, corresponde a los siguientes: 
+A-Alfanumérico N-Numérico D-decimal F-Fecha T-Texto con caracteres 
+especiales.
+Todos los datos deben ser grabados como texto en archivos planos de formato 
+ANSI, con extensión .txt.
+Los nombres de archivos y los datos de los mismos deben ser grabados en letras 
+MAYÚSCULAS, sin caracteres especiales y sin tildes.
+El separador de campos debe ser pipe (|) y debe ser usado exclusivamente para 
+este fin. Los campos que corresponden a descripciones no deben incluir el 
+carácter especial pipe (|).
+e. Cuando dentro de un archivo de datos se definan campos que no son 
+obligatorios y que no sean reportados, este campo no llevará ningún valor, es 
+decir debe ir vacío y reportarse en el archivo entre dos pipes, por ejemplo, si 
+entre el datol y el dato3, el dato2 está vacío se reportará así: dato1||dato3. 
+Ningún dato en el campo debe venir encerrado entre comillas ni ningún otro 
+carácter especial.
+Los campos numéricos deben venir sin ningún formato de valor ni separación de 
+miles. Para los campos que se permita valores decimales, se debe usar el punto 
+como separador de decimales.
+Los campos de tipo fecha deben venir en formato AAAA-MM-DD incluido el 
+carácter guión, a excepción de las fechas que hacen parte del nombre de los 
+archivos.
+Las longitudes de campos definidas en los registros de control y detalle de este 
+anexo técnico se deben entender como el tamaño máximo del campo, es decir 
+que los datos pueden tener una longitud menor al tamaño máximo.
+Continuación de la Resolución “Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+
+
+--- PAGINA 23 ---
+O 2 MAR 2026 HOJA No 23
+J-
+k.
+I.
+CAPÍTULO 3.
+PLATAFORMA PARA EL ENVÍO DE ARCHIVOS
+por
+CONTROL DE CALIDAD DE LOS DATOS.
+MESA DE AYUDA.
+Se entiende cumplida la obligación de este reporte una vez la segunda validación 
+sea exitosa.
+La Plataforma PISIS recibe los archivos conformados según la estructura del 
+presente Anexo Técnico determinado en este acto administrativo y realiza el 
+proceso de validación, así:
+Registrar IPS:
+https://web.sispro.qov.co/Entidades/Cliente/VerificarEstadoReqistro
+Segunda validación: Una vez realizada en forma exitosa la primera 
+validación se realiza el control de calidad de contenido en el aplicativo 
+misional y se informa al reportante el resultado.
+Primera validación: corresponde a la revisión de la estructura de los 
+datos y se informa el estado de la recepción al reportante.
+Registrar usuarios institucionales: se pueden registrar en línea o mediante anexo 
+técnico por PISIS.
+Registro de usuarios institucionales en línea:
+https://web.sispro.qov.co/Sequridad/Cliente/Web/ReqistroSolicitudes.aspx
+Registro de usuarios institucionales mediante Anexo Técnico SEG500USIN 
+PISIS:
+El procedimiento se encuentra detallado en la Guía de Usuario de Seguridad en 
+https://web.sispro.qov.co
+El Ministerio de Salud y Protección Social dispondrá la.Plataforma de Intercambio 
+de Información- PISIS, del Sistema Integral de Información de la Protección Social 
+-SISPRO, para que las Instituciones Prestadoras de Servicios de Salid- IPS. 
+reporten la información desde sus instalaciones. Primero se registra o actualiza la 
+IPS en el Sitio Web del SISPRO y luego se registran los usuarios de la IPS.
+Los valores registrados en los archivos planos no deben tener ninguna 
+justificación, por lo tanto, no se les debe completar con ceros ni espacios.
+Tener en cuenta que cuando los códigos traen CEROS, estos no pueden ser 
+remplazados por la vocal ‘O’ la cual es un carácter diferente a cero.
+Los archivos planos no deben traer ningún carácter éspecial de fin de archivo ni 
+de final de registro. Se utiliza el ENTER como fin de registro
+m. Los archivos deben estar firmados digitalmente.
+Continuación de la Resolución "Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+RESOLUCIÓN NÚMERO. Q00373
+
+
+--- PAGINA 24 ---
+0Í W® 2026 HOJA No 24RESOLUCIÓN NÚMERO 0003>73 'DE
+https://www.sispro.gov.co/avudas/Paqes/Ayudas.aspx
+https://web.sispro.qov.co/WebPublico/Soporte/FAQ/FAQ.aspx
+TRATAMIENTO DE LA INFORMACIÓN.
+SEGURIDAD DE LA INFORMACIÓN.
+Adicionalmente, se dispone de documentación para el uso de la plataforma PISIS 
+en el siguiente enlace:
+Continuación de la Resolución "Por medio de la cual se adopta la herramienta de reporte de 
+información de atención de urgencias"
+Con el propósito de brindar ayuda técnica para el reporte de los archivos, transporte 
+de datos y demás temas relacionados, el Ministerio de Salud y Protección Social 
+tiene dispuesta una mesa de ayuda. Los datos de contacto se encuentran en el 
+siguiente enlace:
+Para garantizar la seguridad y veracidad de la información reportada, las IPS deben 
+enviar los archivos firmados digitalmente, garantizando así su confidencialidad, 
+integridad y no repudio. Para firmar digitalmente los archivos, se debe usar un 
+certificado digital emitido por una entidad certificadora abierta aprobada por la 
+entidad competente.
+Las entidades que participen en el flujo y consolidación de la información, serán 
+responsables del cumplimiento del régimen de protección de datos y demás 
+aspectos relacionados con el tratamiento de información, que le sea aplicable en el 
+marco de la Ley Estatutaria 1581 de 2012, de la Ley 1712 de 2014, del capítulo 25 
+del Título 2 del Libro 2 de la parte 2 del Decreto 1074 del 2015 y las normas que las 
+modifiquen, reglamenten o sustituyan, en virtud de lo cual se hacen responsables 
+de la privacidad, seguridad, confidencialidad y veracidad de la información 
+suministrada y sobre los datos a los cuales tiene acceso.

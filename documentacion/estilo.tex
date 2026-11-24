@@ -1,0 +1,32 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=21mm,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,array,enumitem,hyperref,fancyhdr,titlesec,amsmath}
+\definecolor{navy}{HTML}{172D43}
+\definecolor{teal}{HTML}{087F82}
+\definecolor{pale}{HTML}{EEF5F7}
+\definecolor{amber}{HTML}{A56712}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,breaklinks=true,pdftitle={URGENTIA 360 - Propuesta académica}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=*,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\titleformat{\section}{\Large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{8pt}{8pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\textbf{URGENTIA 360\textdegree{}}}
+\fancyhead[R]{\small Propuesta académica \textperiodcentered{} GLOW}
+\fancyfoot[L]{\scriptsize Datos sintéticos \textperiodcentered{} Sin integración institucional}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\aviso}[1]{\par\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}\par}
+\newcommand{\tagg}[1]{\textbf{\color{teal}#1}}
+\newcommand{\pag}[1]{\clearpage\section{#1}}

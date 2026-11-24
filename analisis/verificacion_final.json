@@ -1,0 +1,80 @@
+{
+  "fecha_referencia": "2026-11-10",
+  "originales_sin_cambios": true,
+  "paginas_pdf": {
+    "documentacion/resumen_ejecutivo.pdf": 2,
+    "documentacion/informe_tecnico.pdf": 14,
+    "presentacion/presentacion_urgentia.pdf": 8
+  },
+  "diapositivas_editables": 8,
+  "notas_presentador": true,
+  "apertura_y_exportacion_powerpoint": "PowerPoint abrio las 8 diapositivas y exporto el PDF. Sin desbordamientos de texto detectados.",
+  "bloques_fuera_pagina": [],
+  "pruebas_motor": {
+    "ejecutadas": 8,
+    "fallos": 0,
+    "errores": 0
+  },
+  "comprobaciones_interfaz": [
+    "Carga inicial sin excepciones",
+    "Directivos: contenido agregado sin selector de episodios",
+    "Acompañantes: concepto sin filas de pacientes",
+    "Caso de demora accesible",
+    "Corte histórico 04/10 15:00 sin excepción",
+    "Filtro de triage y selección sin coincidencias controlados"
+  ],
+  "contraste_tablero": "9/9 valores originales reproducidos; media no negativa informada por separado",
+  "indicadores": {
+    "episodios": 360,
+    "abiertos": 10,
+    "cerrados": 350,
+    "ordenes": 495,
+    "sin_resultado": 117,
+    "sin_revision": 2,
+    "turno_triage": {
+      "n": 360,
+      "media": 16.586111111111112,
+      "p50": 16.0,
+      "p90": 32.0
+    },
+    "triage_medico": {
+      "n": 348,
+      "media": 95.16379310344827,
+      "p50": 91.5,
+      "p90": 171.90000000000003
+    },
+    "turno_medico": {
+      "n": 360,
+      "media": 111.70833333333333,
+      "p50": 107.5,
+      "p90": 190.20000000000005
+    },
+    "estancia": {
+      "n": 350,
+      "media": 380.69714285714286,
+      "p50": 340.5,
+      "p90": 607.3000000000001
+    },
+    "solicitud_resultado": {
+      "n": 378,
+      "media": 104.10846560846561,
+      "p50": 102.0,
+      "p90": 156.0
+    },
+    "resultado_revision": {
+      "n": 376,
+      "media": 37.41755319148936,
+      "p50": 38.0,
+      "p90": 62.0
+    },
+    "II_n": 48,
+    "II_mayor30": 21,
+    "II_porcentaje_mayor30": 43.75
+  },
+  "limitaciones": [
+    "Sin integración institucional, permisos reales o ANS aprobados",
+    "Sin validación con usuarios clínicos ni medición de impacto",
+    "No genera ni transmite reporte PISIS",
+    "Observación sin hitos propios; EVENTOS sin orden_id"
+  ]
+}

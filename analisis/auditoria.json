@@ -1,0 +1,227 @@
+{
+  "corte": "2026-10-15 00:00:00",
+  "filas": {
+    "LEEME": 18,
+    "EPISODIOS": 360,
+    "EVENTOS": 4240,
+    "ORDENES_DIAGNOSTICAS": 495,
+    "CAPACIDAD_SIMULADA": 84,
+    "PARAMETROS": 14,
+    "DICCIONARIO": 56,
+    "FUENTES_PUBLICAS": 7,
+    "TABLERO_DEMO": 27
+  },
+  "controles": {
+    "EPISODIOS_llave_duplicada": 0,
+    "EPISODIOS_llave_nula": 0,
+    "EPISODIOS_filas_duplicadas": 0,
+    "EVENTOS_llave_duplicada": 0,
+    "EVENTOS_llave_nula": 0,
+    "EVENTOS_filas_duplicadas": 0,
+    "ORDENES_DIAGNOSTICAS_llave_duplicada": 0,
+    "ORDENES_DIAGNOSTICAS_llave_nula": 0,
+    "ORDENES_DIAGNOSTICAS_filas_duplicadas": 0,
+    "CAPACIDAD_SIMULADA_llave_duplicada": 0,
+    "CAPACIDAD_SIMULADA_llave_nula": 0,
+    "CAPACIDAD_SIMULADA_filas_duplicadas": 0,
+    "EVENTOS_episodio_huerfano": 0,
+    "ORDENES_episodio_huerfano": 0,
+    "triage_invalido": 0,
+    "episodios_triage_inicio_antes_fecha_turno": 0,
+    "episodios_triage_fin_antes_triage_inicio": 0,
+    "episodios_admision_his_antes_triage_fin": 0,
+    "episodios_primera_valoracion_antes_triage_fin": 12,
+    "episodios_definicion_conducta_antes_primera_valoracion": 0,
+    "episodios_egreso_antes_definicion_conducta": 0,
+    "valoracion_antes_admision": 22,
+    "ordenes_fecha_toma_o_inicio_antes_fecha_solicitud": 0,
+    "ordenes_fecha_resultado_disponible_antes_fecha_toma_o_inicio": 0,
+    "ordenes_fecha_resultado_revisado_antes_fecha_resultado_disponible": 0,
+    "EPISODIOS_fechas_despues_corte": 0,
+    "ORDENES_fechas_despues_corte": 0,
+    "EVENTOS_fechas_despues_corte": 0,
+    "estado_episodio_incoherente": 0,
+    "estado_orden_incoherente": 0,
+    "diferencias_min_turno_a_triage": 0,
+    "diferencias_min_fin_triage_a_medico": 0,
+    "diferencias_min_turno_a_medico": 0,
+    "diferencias_min_estancia_total": 0,
+    "diferencias_min_solicitud_a_resultado": 0,
+    "diferencias_min_resultado_a_revision": 0,
+    "eventos_faltantes_multiconjunto": 0,
+    "eventos_extra_multiconjunto": 0,
+    "eventos_antes_turno": 0,
+    "eventos_tras_egreso": 47,
+    "ordenes_sin_resultado_episodio_cerrado": 108,
+    "resultados_tras_egreso": 0,
+    "revisiones_tras_egreso": 47
+  },
+  "faltantes": {
+    "LEEME": {
+      "URGENTIA 360° | LABORATORIO DE DATOS SINTÉTICOS": 1,
+      "Unnamed: 1": 18,
+      "Unnamed: 2": 2
+    },
+    "EPISODIOS": {
+      "definicion_conducta": 6,
+      "egreso": 10,
+      "destino_egreso": 10,
+      "min_estancia_total": 10
+    },
+    "EVENTOS": {},
+    "ORDENES_DIAGNOSTICAS": {
+      "fecha_toma_o_inicio": 8,
+      "fecha_resultado_disponible": 117,
+      "fecha_resultado_revisado": 119,
+      "min_solicitud_a_resultado": 117,
+      "min_resultado_a_revision": 119
+    },
+    "CAPACIDAD_SIMULADA": {},
+    "PARAMETROS": {},
+    "DICCIONARIO": {},
+    "FUENTES_PUBLICAS": {},
+    "TABLERO_DEMO": {
+      "URGENTIA 360°  |  TABLERO DEMOSTRATIVO": 4,
+      "Unnamed: 1": 5,
+      "Unnamed: 2": 15,
+      "Unnamed: 3": 22,
+      "Unnamed: 4": 22,
+      "Unnamed: 5": 22
+    }
+  },
+  "indicadores": {
+    "episodios": 360,
+    "abiertos": 10,
+    "cerrados": 350,
+    "ordenes": 495,
+    "sin_resultado": 117,
+    "sin_revision": 2,
+    "turno_triage": {
+      "n": 360,
+      "media": 16.586111111111112,
+      "p50": 16.0,
+      "p90": 32.0
+    },
+    "triage_medico": {
+      "n": 348,
+      "media": 95.16379310344827,
+      "p50": 91.5,
+      "p90": 171.90000000000003
+    },
+    "turno_medico": {
+      "n": 360,
+      "media": 111.70833333333333,
+      "p50": 107.5,
+      "p90": 190.20000000000005
+    },
+    "estancia": {
+      "n": 350,
+      "media": 380.69714285714286,
+      "p50": 340.5,
+      "p90": 607.3000000000001
+    },
+    "solicitud_resultado": {
+      "n": 378,
+      "media": 104.10846560846561,
+      "p50": 102.0,
+      "p90": 156.0
+    },
+    "resultado_revision": {
+      "n": 376,
+      "media": 37.41755319148936,
+      "p50": 38.0,
+      "p90": 62.0
+    },
+    "II_n": 48,
+    "II_mayor30": 21,
+    "II_porcentaje_mayor30": 43.75
+  },
+  "contraste": [
+    {
+      "indicador": "Episodios ficticios",
+      "excel": 360,
+      "reproducido_sin_excluir": 360.0,
+      "valor_tablero_propuesto": 360.0,
+      "reproduccion_coincide": true
+    },
+    {
+      "indicador": "Episodios abiertos en corte",
+      "excel": 10,
+      "reproducido_sin_excluir": 10.0,
+      "valor_tablero_propuesto": 10.0,
+      "reproduccion_coincide": true
+    },
+    {
+      "indicador": "Episodios cerrados",
+      "excel": 350,
+      "reproducido_sin_excluir": 350.0,
+      "valor_tablero_propuesto": 350.0,
+      "reproduccion_coincide": true
+    },
+    {
+      "indicador": "Órdenes ficticias",
+      "excel": 495,
+      "reproducido_sin_excluir": 495.0,
+      "valor_tablero_propuesto": 495.0,
+      "reproduccion_coincide": true
+    },
+    {
+      "indicador": "Eventos trazables",
+      "excel": 4240,
+      "reproducido_sin_excluir": 4240.0,
+      "valor_tablero_propuesto": 4240.0,
+      "reproduccion_coincide": true
+    },
+    {
+      "indicador": "Triage II (registros)",
+      "excel": 48,
+      "reproducido_sin_excluir": 48.0,
+      "valor_tablero_propuesto": 48.0,
+      "reproduccion_coincide": true
+    },
+    {
+      "indicador": "Triage II con valoración >30 min (demo)",
+      "excel": 21,
+      "reproducido_sin_excluir": 21.0,
+      "valor_tablero_propuesto": 21.0,
+      "reproduccion_coincide": true
+    },
+    {
+      "indicador": "Promedio de turno a triage (min)",
+      "excel": 16.586111111111112,
+      "reproducido_sin_excluir": 16.586111111111112,
+      "valor_tablero_propuesto": 16.586111111111112,
+      "reproduccion_coincide": true
+    },
+    {
+      "indicador": "Promedio espera fin triage a médico (min)",
+      "excel": 91.8861111111111,
+      "reproducido_sin_excluir": 91.8861111111111,
+      "valor_tablero_propuesto": 95.16379310344827,
+      "reproduccion_coincide": true
+    }
+  ],
+  "triage": {
+    "III": 188,
+    "IV": 86,
+    "II": 48,
+    "V": 21,
+    "I": 17
+  },
+  "estados_orden": {
+    "Revisada": 376,
+    "En proceso": 109,
+    "Solicitada": 8,
+    "Disponible": 2
+  },
+  "casos": {
+    "demora": "DEM-URG-00313",
+    "pendiente": "DEM-URG-00085",
+    "orden_pendiente": "ORD-FICT-000125",
+    "abierto": "DEM-URG-00289"
+  },
+  "hashes": {
+    "URGENTIA 360º - Base de Datos Sintetica. UNAL_Kantera 2026.xlsx": "ad09f229fb8d42a5906ac19bb4117c09d1828f720fc2e9d8bd4b9f1706900113",
+    "URGENTIA_360_Respuestas_Equipo_GLOW_Kantera.pdf": "937dfedff6f373910fbea3725848f4796ff9645c3a9ad5091763ddf1a46eadbd"
+  }
+}

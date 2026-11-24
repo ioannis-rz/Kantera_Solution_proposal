@@ -1,0 +1,458 @@
+[
+  [
+    "Hoja",
+    "Campo",
+    "Definición",
+    "Tipo",
+    "Origen",
+    "Precaución"
+  ],
+  [
+    "EPISODIOS",
+    "episodio_id",
+    "ID inventado de episodio; llave de unión",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "sede_escenario",
+    "Sede ficticia; no corresponde a CUC",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "turno_id",
+    "Turno artificial",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "fecha_turno",
+    "Marca emisión del turno (Punto Cero)",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "triage_inicio",
+    "Inicio de triage",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "triage_fin",
+    "Fin de clasificación",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "categoria_triage",
+    "Categoría I–V",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "admision_his",
+    "Registro administrativo referencial",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "primera_valoracion",
+    "Primer contacto médico simulado",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "definicion_conducta",
+    "Definición de conducta ficticia",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "egreso",
+    "Cierre/egreso de episodio",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "destino_egreso",
+    "Categoría de egreso ficticia",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "grupo_edad",
+    "Grupo de edad amplio sin dato personal",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "area_actual_simulada",
+    "Estado representativo de caso en corte",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "estado_episodio",
+    "Abierto / cerrado al corte",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "responsable_codigo_ficticio",
+    "Código de personal ficticio",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "tipo_demanda_simulada",
+    "Tipología operativa ficticia",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "min_turno_a_triage",
+    "Diferencia minuto turno/inicio triage",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "min_fin_triage_a_medico",
+    "Diferencia fin triage/valoración",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "min_turno_a_medico",
+    "Diferencia turno/valoración",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "min_estancia_total",
+    "Diferencia turno/egreso",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "brecha_meta_II_demo",
+    "Comparación ilustrativa triage II (no conformidad real)",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "fuente_datos",
+    "Origen de datos explicado",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EPISODIOS",
+    "es_sintetico",
+    "Marca de carácter artificial",
+    "Texto/fecha/número según columna",
+    "100% sintético",
+    "No derivado de sistemas CUC"
+  ],
+  [
+    "EVENTOS",
+    "evento_id",
+    "Identificador único de evento",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "episodio_id",
+    "Llave foránea a episodio",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "fecha_hora_evento",
+    "Timestamp del hito",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "fase",
+    "Etapa del flujo",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "tipo_evento",
+    "Tipo de hito",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "sistema_referencial",
+    "Sistema conceptual asociado; no integración",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "responsable_rol",
+    "Rol genérico sin nombre de persona",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "estado_evento",
+    "Situación del hito",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "nota_operativa_sintetica",
+    "Descripción de demostración",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "EVENTOS",
+    "generado_simulacion",
+    "Aviso de dato artificial",
+    "Texto o fecha",
+    "100% sintético",
+    "Ordenar por fecha_hora_evento para replay"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "orden_id",
+    "Identificador ficticio de orden",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "episodio_id",
+    "Llave foránea episodio",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "tipo_orden",
+    "Imagen / laboratorio",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "descripcion_generica",
+    "Descripción genérica no asociada a diagnóstico",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "fecha_solicitud",
+    "Hito solicitud",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "fecha_toma_o_inicio",
+    "Inicio estudio / toma muestra",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "fecha_resultado_disponible",
+    "Disponible el resultado",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "fecha_resultado_revisado",
+    "Revisión clínica ficticia",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "estado_orden",
+    "Situación orden",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "min_solicitud_a_resultado",
+    "Minutos solicitud → resultado",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "min_resultado_a_revision",
+    "Minutos resultado → revisión",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "sistema_referencial",
+    "Origen conceptual LIS/PACS-RIS",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "ORDENES_DIAGNOSTICAS",
+    "es_sintetico",
+    "Marca artificial",
+    "Texto/fecha/número",
+    "100% sintético",
+    "No hay resultados clínicos ni DICOM"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "bloque_id",
+    "ID bloque operativo ficticio",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "fecha_hora_bloque",
+    "Momento bloque simulado",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "franja",
+    "Pico/valle simulado",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "medicos_simulados",
+    "Número hipotético de médicos",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "enfermeria_simulada",
+    "Número hipotético de enfermería",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "puestos_triage_simulados",
+    "Número hipotético puestos triage",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "puestos_observacion_simulados",
+    "Capacidad hipotética observación",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "demanda_escenario",
+    "Carga genérica ficticia",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ],
+  [
+    "CAPACIDAD_SIMULADA",
+    "caracter_simulado",
+    "Advertencia de simulación",
+    "Texto/fecha/número",
+    "100% sintético",
+    "NUNCA citar como capacidad CUC"
+  ]
+]

@@ -1,0 +1,226 @@
+[
+  [
+    "URGENTIA 360°  |  TABLERO DEMOSTRATIVO",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "100% datos sintéticos · Simulación 01–14 oct 2026 · NO representa el desempeño de Clínica Universitaria Colombia",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Indicador demo",
+    "Valor",
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Episodios ficticios",
+    360,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Episodios abiertos en corte",
+    10,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Episodios cerrados",
+    350,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Órdenes ficticias",
+    495,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Eventos trazables",
+    4240,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Triage II (registros)",
+    48,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Triage II con valoración >30 min (demo)",
+    21,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Promedio de turno a triage (min)",
+    16.586111111111112,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Promedio espera fin triage a médico (min)",
+    91.8861111111111,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Categoría triage",
+    "N episodios",
+    "Interpretación",
+    null,
+    null,
+    null
+  ],
+  [
+    "I",
+    17,
+    "Inmediata; la DEMO no certifica práctica real",
+    null,
+    null,
+    null
+  ],
+  [
+    "II",
+    48,
+    "30 min referencia normativa; no ANS institucional",
+    null,
+    null,
+    null
+  ],
+  [
+    "III",
+    188,
+    "Tiempo institucional por definir",
+    null,
+    null,
+    null
+  ],
+  [
+    "IV",
+    86,
+    "Tiempo institucional por definir",
+    null,
+    null,
+    null
+  ],
+  [
+    "V",
+    21,
+    "Tiempo institucional por definir",
+    null,
+    null,
+    null
+  ],
+  [
+    "Total",
+    360,
+    "Total ficticio",
+    null,
+    null,
+    null
+  ],
+  [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "CASOS DE USO",
+    "Situación",
+    "Fuente",
+    "Consulta de ejemplo",
+    "Advertencia",
+    "Resultado esperado"
+  ],
+  [
+    "01",
+    "Atención post-triage demorada",
+    "EPISODIOS",
+    "Filtrar brecha_meta_II_demo = Por encima de 30 min",
+    "Ejemplo, no evaluación clínica",
+    "Semáforo de demora demo"
+  ],
+  [
+    "02",
+    "Órdenes sin resultado",
+    "ORDENES_DIAGNOSTICAS",
+    "Filtrar estado_orden = En proceso / Solicitada",
+    "Eventos inventados",
+    "Cola diagnóstica ficticia"
+  ],
+  [
+    "03",
+    "Paciente en atención al corte",
+    "EPISODIOS + EVENTOS",
+    "Filtrar estado_episodio = En atención y revisar hitos",
+    "Corte fijo ficticio",
+    "Vista de episodio abierto"
+  ],
+  [
+    "04",
+    "Carga por franja",
+    "CAPACIDAD_SIMULADA",
+    "Comparar pico/valle simulado",
+    "No es dotación CUC",
+    "Gráfico exploratorio"
+  ]
+]

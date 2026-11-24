@@ -1,0 +1,192 @@
+[
+  [
+    "URGENTIA 360° | LABORATORIO DE DATOS SINTÉTICOS",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "Prototipo académico · Equipo Universidad Nacional de Colombia · corte documental: 05/11/2026",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "ESTADO DE USO",
+    null,
+    "EXCLUSIVAMENTE SIMULADO. No contiene pacientes, personal, procesos, volúmenes, tiempos, capacidad, contratos ni bases internas reales de Clínica Colsanitas/Keralty.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "FINALIDAD",
+    null,
+    "Permitir una demostración de trazabilidad desde generación de turno (Punto Cero), triage, valoración, órdenes, revaloración y egreso.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "RELACIÓN CON CUC",
+    null,
+    "Se inspira en el reto que Kantera presentó sobre urgencias de Clínica Universitaria Colombia. No reproduce su arquitectura o parámetros institucionales.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "ORIGEN DE LOS REGISTROS",
+    null,
+    "360 episodios ficticios, 4.240 eventos simulados, 495 órdenes ficticias y 84 bloques de capacidad inventados de forma algorítmica.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "DATOS PÚBLICOS EMPLEADOS",
+    null,
+    "Solo criterios generales regulados de triage y conceptos públicos de interoperabilidad (referencias en FUENTES_PUBLICAS). Los registros individuales son inventados.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "RELACIONES DE TABLAS",
+    null,
+    "EPISODIOS.episodio_id = EVENTOS.episodio_id = ORDENES_DIAGNOSTICAS.episodio_id; cada orden posee orden_id único.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "SIMULADOR DE TIEMPO REAL",
+    null,
+    "El 'tiempo real' es una REPRODUCCIÓN DEMO de eventos históricos ficticios; no hay API, ETL ni acceso en vivo a sistemas institucionales.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "MÉTRICAS POSIBLES",
+    null,
+    "Turno→triage; fin triage→primera atención; turno→médico; solicitud→resultado; resultado→revisión; duración total; backlog y capacidad simulada.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "ALERTAS / SEGURIDAD",
+    null,
+    "No utilizar alertas como decisión clínica. Triage es un acto asistencial. No usar el tablero para negar atención. Usuarios ficticios y acceso por rol propuesto.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "IMPORTANTE ANS",
+    null,
+    "Solo triage I (inmediato) y II (≤30 min) son citados como referencias regulatorias. Metas III-V y ANS contractuales quedan POR DEFINIR.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "LIMITACIONES",
+    null,
+    "No se presupone que Athenea, Sofía, LIS, PACS/RIS o Data Hub tengan APIs ni campos con estos nombres. Adaptar tras aprobación técnica.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "PI Y CONFIDENCIALIDAD",
+    null,
+    "El conjunto sintético original no deriva de datos privados ni de diseños de proveedores.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "ENTREGA SUGERIDA",
+    null,
+    "Crear dashboard funcional con filtros por fase, triage, franja, alertas; demostrar 3 casos: demora en triage/valoración, laboratorio pendiente y episodio abierto.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "CRITERIO DE ÉXITO DEMO",
+    null,
+    "Un episodio ficticio puede rastrearse de extremo a extremo, con campos consistentes, tiempos explicables y diferenciación entre información pública y restringida.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "PROHIBICIONES",
+    null,
+    "No vincular a datos reales, historia clínica o pacientes; no publicar como datos de CUC; no inferir productividad real; no cargar a plataformas externas sin aprobación.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    "HOJAS",
+    null,
+    "EPISODIOS | EVENTOS | ORDENES_DIAGNOSTICAS | CAPACIDAD_SIMULADA | PARAMETROS | DICCIONARIO | FUENTES_PUBLICAS | TABLERO_DEMO.",
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+]

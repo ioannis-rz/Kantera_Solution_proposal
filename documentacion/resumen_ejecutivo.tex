@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\input{estilo.tex}
+\begin{document}
+{\Huge\bfseries\color{navy} URGENTIA 360\textdegree{}}\par
+{\Large Un recorrido visible, una gestión acompañada}\par
+\textbf{Resumen ejecutivo \textperiodcentered{} Equipo GLOW \textperiodcentered{} 10 de noviembre de 2026}
+
+\aviso{\textbf{Demostrador académico con datos ficticios.} No representa pacientes, procesos, capacidad ni desempeño real de Keralty o Clínica Colsanitas.}
+
+\section{Una necesidad concreta}
+El reto plantea hacer visible el recorrido en urgencias desde la generación del turno hasta el egreso, incluido el triage o clasificación clínica de prioridad. La pregunta guía es sencilla: \textbf{¿en qué momento está cada episodio y qué demora necesita que una persona la revise?}
+
+Las respuestas orientadoras de Kantera del 27/10/2026 recomiendan una propuesta y un prototipo navegable. Mencionan un tablero institucional existente cuyo alcance aún debe verificarse. Por eso proponemos un módulo de seguimiento que pueda articularse con ese entorno, previa evaluación, sin comprometer su reemplazo.
+
+\section{La solución: un tablero web local}
+Un tablero ligero construido en Python y Streamlit lee el Excel sintético original. Organiza los hitos de cada episodio, calcula intervalos y presenta señales de demora mediante reglas comprensibles. No necesita inteligencia artificial para demostrar estas funciones.
+
+\begin{center}\includegraphics[width=\linewidth]{../presentacion/recorrido.pdf}\end{center}
+\small El flujo admite actividades simultáneas. Las ayudas diagnósticas, la observación y la revaloración se realizan cuando corresponden; no son requisitos para todos los episodios.\normalsize
+
+\subsection{Qué puede consultar cada usuario propuesto}
+\begin{itemize}
+\item \textbf{Personal asistencial:} recorrido, tiempos y órdenes de episodios ficticios.
+\item \textbf{Coordinación:} episodios abiertos, esperas y pendientes que requieren revisión.
+\item \textbf{Directivos:} información agregada por categoría y periodo.
+\end{itemize}
+El selector de perfil cambia el contenido; \textbf{no implementa permisos reales}. Para acompañantes sólo se presenta un concepto de comunicación limitada, sin consultar episodios.
+
+\subsection{Cómo ayuda a actuar}
+Los filtros permiten localizar una etapa o un episodio. La línea de tiempo explica qué ocurrió y cuándo. Las señales indican qué fuente o pendiente revisar con el equipo responsable. La herramienta no diagnostica, no asigna prioridad clínica y no niega atención.
+
+\clearpage
+\section{Qué demuestra el prototipo}
+Con el corte fijo del \textbf{15/10/2026 a las 00:00}, el libro contiene 360 episodios, 4.240 eventos, 495 órdenes y 84 bloques de capacidad inventada. Hay \textbf{350 episodios cerrados y 10 abiertos}. El promedio turno--inicio de triage es \textbf{16,59 minutos} sobre 360 pares.
+
+Se pueden mostrar tres situaciones existentes en la base:
+
+\begin{tabularx}{\linewidth}{P{.26\linewidth}Y}
+\toprule
+\textbf{Caso ficticio} & \textbf{Qué se muestra}\\\midrule
+DEM-URG-00313 & Triage II: 45 min entre fin de clasificación y valoración. A las 15:00 del 04/10 la reproducción muestra 41 min de espera activa.\\
+DEM-URG-00085 & Imagen ORD-FICT-000125 en proceso, sin resultado al corte; 87 min desde solicitud. También tiene laboratorio pendiente.\\
+DEM-URG-00289 & Episodio abierto, sin egreso; 134 min desde turno al corte. Dos órdenes de laboratorio solicitadas.\\\bottomrule
+\end{tabularx}
+
+\section{Beneficios esperados y límites}
+El beneficio esperado es compartir una lectura del recorrido, facilitar la búsqueda de pendientes y conversar sobre posibles puntos de acumulación. \textbf{La demostración no prueba una reducción de esperas ni un impacto clínico}; eso requeriría un piloto autorizado y una evaluación posterior.
+
+La auditoría identifica situaciones que deben verse antes de interpretar las cifras: 108 órdenes sin resultado pertenecen a episodios cerrados y 47 revisiones ocurren después del egreso. No se convierten automáticamente en pacientes que siguen esperando. Hay además 12 valoraciones de triage I antes del fin de la clasificación, compatibles con una posible atención paralela que debe validarse. El informe explica el efecto sobre el promedio post-triage.
+
+\subsection{Dos relojes distintos}
+El turno es el Punto Cero operativo. La referencia de triage II es de \textbf{30 minutos desde la clasificación}; no se cuenta desde el turno. Triage I requiere atención inmediata, sin tolerancia de espera. Las metas III--V y los acuerdos de nivel de servicio (ANS) institucionales no están disponibles. Los umbrales editables son sólo ejemplos.
+
+\subsection{Estado normativo y evolución}
+Se revisaron la Resolución 5596/2015 y la Resolución 373/2026 con su anexo. Al 10/11/2026 hay un \textbf{proyecto de modificación de la 373 en consulta del 6 al 13 de noviembre}; aún no se trata como norma aplicable. El prototipo no genera reportes PISIS ni acredita cumplimiento regulatorio.
+
+El siguiente paso es contrastar la propuesta con el tablero existente, validar los hitos con Urgencias y revisar con TI/KAI qué información podría obtenerse mediante un acceso autorizado. Sólo después corresponderían permisos reales, reglas aprobadas y un piloto. No están confirmadas APIs, presupuesto ni infraestructura.
+
+{\footnotesize\textbf{Fuentes:} respuestas Kantera, 27/10/2026; libro sintético, hojas LEEME, PARAMETROS, DICCIONARIO y tablas completas; auditoría reproducible del proyecto. Normativa y enlaces oficiales: informe técnico, referencias [3--7].}
+\end{document}

@@ -1,0 +1,66 @@
+[
+  [
+    "ID",
+    "Tipo",
+    "Referencia",
+    "Aplicación al prototipo",
+    "URL pública",
+    "Límite de uso"
+  ],
+  [
+    "F01",
+    "Normativa",
+    "Resolución 5596 de 2015 - Triage",
+    "Categorías I-V, prioridad, tiempos y no denegación",
+    "https://www.minsalud.gov.co/Normatividad_Nuevo/Resoluci%C3%B3n%205596%20de%202015.pdf",
+    "Oficial; NO aporta ANS locales ni procesos CUC"
+  ],
+  [
+    "F02",
+    "Información oficial",
+    "MinSalud - Triage",
+    "Explicación de tiempos I-II y responsabilidad institucional III-V",
+    "https://www.minsalud.gov.co/salud/prestacion-servicios/Paginas/triage.aspx",
+    "Fuente pública regulatoria"
+  ],
+  [
+    "F03",
+    "Protección de datos",
+    "Ley 1581 de 2012",
+    "Tratamiento de datos personales sensibles, incluido salud",
+    "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981",
+    "Requiere revisión jurídica para datos reales"
+  ],
+  [
+    "F04",
+    "Historia clínica",
+    "MinSalud - normatividad interoperabilidad de HCE",
+    "Historia clínica sujeta a reserva, normativa IHCE",
+    "https://www.minsalud.gov.co/ihce/Paginas/default.aspx",
+    "No autoriza compartir información institucional"
+  ],
+  [
+    "F05",
+    "Estándar tecnológico",
+    "HL7 FHIR ServiceRequest",
+    "Modelo conceptual de solicitudes de estudios / órdenes",
+    "https://hl7.org/fhir/servicerequest.html",
+    "Referencial; NO prueba adopción en Colsanitas"
+  ],
+  [
+    "F06",
+    "Estándar tecnológico",
+    "HL7 FHIR DiagnosticReport",
+    "Modelo conceptual de reportes diagnósticos y vínculos con órdenes",
+    "https://hl7.org/fhir/diagnosticreport.html",
+    "Referencial; no existe intercambio FHIR comprobado"
+  ],
+  [
+    "F07",
+    "Estándar tecnológico",
+    "HL7 FHIR Observation",
+    "Modelo conceptual de resultados individuales",
+    "https://hl7.org/fhir/observation.html",
+    "No se incluyen valores de resultados reales"
+  ]
+]

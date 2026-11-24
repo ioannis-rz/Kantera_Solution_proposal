@@ -1,0 +1,1 @@
+﻿PowerPoint abrio las 8 diapositivas y exporto el PDF. Sin desbordamientos de texto detectados.

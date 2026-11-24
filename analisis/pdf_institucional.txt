@@ -1,0 +1,123 @@
+
+--- PAGINA 1 ---
+KANTERA  |  CLÍNICA COLSANITAS / KERALTY 
+KANTERA  |  URGENTIA 360°  |  Respuesta a equipo GLOW  |  27/10/2026 
+URGENTIA 360°  
+Respuesta institucional orientadora al equipo GLOW 
+Universidad Nacional de Colombia · Ingeniería Industrial · Bogotá  |  Corte de información: 27 de 
+octubre de 2026 
+PROPÓSITO ENTREGABLE ORIENTADOR ESTADO 
+Aclarar alcance, datos, 
+operación y restricciones 
+Propuesta funcional + prototipo 
+con datos sintéticos 
+Perfilamiento y contraste 
+técnico; sin aprobación de 
+desarrollo 
+Contexto y alcance confirmado 
+URGENTIA 360° fue presentada por Diana Romero, del área de Planeación y Desarrollo, para 
+visualizar el flujo del paciente en urgencias desde la generación del turno hasta el egreso. En el 
+seguimiento del 24 de agosto de 2026 se mostró una visión de la herramienta y un roadmap por etapas. 
+En comité interno se sugirió revisar el Data Hub existente y una posible articulación con la iniciativa de 
+IA en triage liderada por la Dra. Jessica. Ninguna de estas conversaciones acredita una integración 
+técnica ya construida. 
+Respuestas a las preguntas del equipo GLOW 
+01. ¿Qué esperan de nosotros: concepto, prototipo o producto funcional? 
+RECOMENDACIÓN KANTERA  Se recomienda entregar una propuesta de solución estructurada y un 
+prototipo navegable o demostrador que permita ver el recorrido del paciente, estados, alertas de 
+demora y visualización por rol. La integración real a sistemas institucionales no forma parte de un 
+compromiso. El alcance y los criterios de evaluación académicos corresponden al docente. 
+02. ¿Hay límites de presupuesto y tiempo? 
+PENDIENTE DE CONFIRMACIÓN  No se informó un presupuesto aprobado ni un plazo técnico 
+institucional. Se propone trabajar dentro del calendario de la asignatura, con herramientas disponibles y 
+datos sintéticos, sin licencias o infraestructura institucional comprometidas. El profesor debe confirmar 
+la fecha de entrega y restricciones académicas. 
+03. ¿Qué sistemas y fuentes existen hoy? 
+REFERENCIAS INTERNAS REPORTADAS  En los seguimientos se mencionaron Sofía/Digiturno 
+(turnos), Athenea/HIS (atención y posibles datos de laboratorio), PACS/RIS (imágenes), LIS/laboratorio, 
+Censo General y Data Hub/tablero interno de urgencias, siendo fuentes candidatas. 
+04. ¿Los tiempos se capturan automática o manualmente? 
+POR VALIDAR  No se ha levantado ni validado el método de registro para cada hito. El reto técnico es 
+identificar qué marcas temporales produce cada sistema automáticamente y qué eventos exigen 
+registro manual. No debe asumirse que todos los eventos se generan en tiempo real. 
+05. ¿Todas las sedes registran datos y operan igual? 
+POR VALIDAR  No hay evidencia disponible que permita afirmarlo. El prototipo debe enfocarse primero 
+en un flujo de referencia, como primer sede sería la Clínica Universitaria Colombia (CUC); la 
+estandarización multisedes debe estudiarse posteriormente con los responsables de Urgencias y TI. 
+
+--- PAGINA 2 ---
+KANTERA  |  CLÍNICA COLSANITAS / KERALTY 
+KANTERA  |  URGENTIA 360°  |  Respuesta a equipo GLOW  |  27/10/2026 
+06. ¿Los protocolos de triage y atención son iguales en todas las sedes? 
+NORMA + VALIDACIÓN INTERNA  Todas las IPS con urgencias están sujetas al marco nacional de 
+triage de cinco categorías (Resolución 5596 de 2015). No se han contrastado los procedimientos 
+locales, reglas de asignación, circuitos asistenciales o configuración de cada sede; la uniformidad 
+operativa no está confirmada. 
+07. ¿Qué herramientas se usan hoy para seguimiento? 
+HECHO REPORTADO / REVISIÓN PENDIENTE  Se informó que existe un Data Hub institucional y un 
+tablero relacionado con urgencias, cuya utilidad y alcance deben revisarse. No se ha documentado qué 
+indicadores cubre, qué tan recientes son sus datos ni qué otros reportes o aplicaciones usa cada 
+servicio. 
+08. ¿Qué ANS tienen, cómo los miden y con quién se pactan? 
+POR VALIDAR  El seguimiento de ANS es parte central del reto, pero no se recibieron el catálogo de 
+indicadores, fórmulas, umbrales, línea base, responsables ni contratos. No es posible confirmar cuáles 
+son internos y cuáles contractuales con entidades pagadoras. Se sugiere diferenciar obligaciones 
+normativas, metas operativas y ANS contractuales en el diseño. 
+09. ¿Cuáles son los tiempos por categoría de triage? 
+VERIFICADO EN NORMA  Normativa nacional: triage I, atención inmediata; triage II, atención que no 
+debe superar 30 minutos. Para III, IV y V, cada prestador debe establecer e informar tiempos promedio. 
+No se dispone de metas propias de Clínica Colsanitas para estas categorías ni de métricas de 
+cumplimiento actuales. Fuente: Resolución 5596 de 2015, arts. 5 y 6. 
+10. ¿Qué proveedores o restricciones tecnológicas condicionan la propuesta? 
+POR VALIDAR CON TI/KAI  No existe en el expediente un proveedor obligatorio confirmado. La 
+propuesta deberá considerar las soluciones institucionales y la futura evolución del HIS; el área de 
+TI/KAI deberá verificar autorizaciones de acceso, ETL/APIs, seguridad, herramientas aprobadas y 
+compatibilidad. No se debe asumir disponibilidad de APIs o permisos. 
+11. ¿Desde qué momento inicia la medición del recorrido? 
+DEFINICIÓN DE DISEÑO REPORTADA  La definición funcional presentada por la proponente ubica el 
+«Punto Cero» en la generación del turno, antes de triage y admisión. Se recomienda conservar marcas 
+separadas para emisión del turno, triage, admisión, consulta, ayudas diagnósticas, revaloración y 
+egreso, evitando confundir el inicio del seguimiento operativo con el comienzo de una obligación clínica 
+o contractual. 
+12. ¿Quién usaría el tablero y qué datos podría consultar? 
+PROPUESTA SUJETA A PRIVACIDAD/TI  Usuarios propuestos: personal médico y de enfermería 
+(estado de pacientes asignados y alertas pertinentes), coordinación de urgencias (cola, capacidad y 
+demoras), directivos/analistas (indicadores agregados) y acompañantes (solo información limitada y 
+autorizada). Es una matriz funcional sugerida, no un esquema de permisos aprobado. La historia clínica 
+es reservada y requiere control de acceso y finalidad legítima. 
+
+--- PAGINA 3 ---
+KANTERA  |  CLÍNICA COLSANITAS / KERALTY 
+KANTERA  |  URGENTIA 360°  |  Respuesta a equipo GLOW  |  27/10/2026 
+Aclaraciones a los planteamientos del equipo 
+• El objetivo es apoyar la atención y la gestión operacional, nunca negar servicios ni sustituir el juicio 
+clínico. El triage no puede emplearse para negar la atención de urgencias (Resolución 5596 de 
+2015). 
+• La propuesta no necesita IA para demostrar valor: un tablero de eventos, tiempos y semáforos 
+basado en reglas puede constituir el primer prototipo. Cualquier asignación automática de médicos 
+o priorización clínica requeriría validación especializada. 
+Guía práctica de construcción del prototipo 
+• 1. Dibujar el flujo desde generación del turno hasta egreso, incluyendo alternativas: laboratorio, 
+imágenes, observación y revaloración. 
+• 2. Elaborar un diccionario mínimo de eventos: identificador ficticio del episodio, etapa, inicio, fin, 
+fuente, responsable, estado y hora de actualización. 
+• 3. Mostrar vistas diferenciadas: operación de urgencias, coordinación/indicadores y vista 
+demostrativa limitada para acompañantes. 
+• 4. Simular alertas configurables de espera y cuellos de botella; etiquetar los umbrales como 
+ilustrativos hasta validación institucional. 
+• 5. Entregar prototipo, mapa de datos, supuestos, restricciones de privacidad y lista de preguntas a 
+TI y dueño funcional. 
+Fuentes y soportes 
+Soportes internos: formulación URGENTIA 360° (05/08/2026); observaciones de comité interno (agosto 
+de 2026); primer seguimiento (24/08/2026); material visual de roadmap facilitado por la proponente; 
+presentación «Urgentia 360° – Equipo GLOW» (págs. 2–5) y preguntas del mensaje transcrito. 
+• Ministerio de Salud: Triage — https://www.minsalud.gov.co/salud/prestacion-
+servicios/Paginas/triage.aspx 
+• Resolución 5596 de 2015 — 
+https://normograma.supersalud.gov.co/compilacion/docs/resolucion_minsaludps_5596_2015.htm 
+• Resolución 1995 de 1999 (historia clínica) — 
+https://normograma.supersalud.gov.co/compilacion/docs/resolucion_minsalud_r1995_99.htm 
+• HL7 FHIR (referencia técnica, no evidencia de adopción institucional) — 
+https://hl7.org/fhir/overview.html 
+Documento de orientación académica. Las propuestas no constituyen aprobación, autorización para 
+acceder a datos reales ni compromiso de implementación. 

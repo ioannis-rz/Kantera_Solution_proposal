@@ -1,0 +1,92 @@
+[
+  [
+    "Parámetro",
+    "Valor",
+    "Naturaleza / uso",
+    "Fuente / precisión"
+  ],
+  [
+    "Marca de corte simulada",
+    "2026-10-15 00:00:00",
+    "Fecha fija para interpretar episodios abiertos en la muestra",
+    "Supuesto técnico de demostración"
+  ],
+  [
+    "Inicio de periodo simulado",
+    "2026-10-01 00:00:00",
+    "No son registros históricos de CUC",
+    "Simulación Kantera para UNAL"
+  ],
+  [
+    "Fin de periodo simulado",
+    "2026-10-14 23:59:59",
+    "No corresponde a periodos reales",
+    "Simulación Kantera para UNAL"
+  ],
+  [
+    "Meta triage categoría I",
+    "Atención inmediata",
+    "Referencia regulatoria; no convertir en regla de espera tolerable",
+    "Resolución 5596 de 2015"
+  ],
+  [
+    "Meta triage categoría II",
+    "30 minutos",
+    "Límite regulatorio desde la clasificación; validar definición técnica de medición",
+    "Resolución 5596 de 2015"
+  ],
+  [
+    "Meta triage categoría III",
+    "POR DEFINIR",
+    "No existe un valor uniforme nacional en esta fuente; configuración institucional",
+    "Resolución 5596 de 2015"
+  ],
+  [
+    "Meta triage categoría IV",
+    "POR DEFINIR",
+    "Tiempo promedio a establecer por prestador; NO asumir un estándar",
+    "Resolución 5596 de 2015"
+  ],
+  [
+    "Meta triage categoría V",
+    "POR DEFINIR",
+    "Tiempo promedio a establecer por prestador; NO asumir un estándar",
+    "Resolución 5596 de 2015"
+  ],
+  [
+    "Meta digiturno → triage",
+    "POR DEFINIR",
+    "Medir por separado; no equiparar al máximo de la categoría II",
+    "Pendiente validación institucional"
+  ],
+  [
+    "ANS institucionales",
+    "NO DISPONIBLES",
+    "No se incluyen contratos ni acuerdos con EPS",
+    "Pendiente validación institucional"
+  ],
+  [
+    "Conectividad fuentes",
+    "NO COMPROBADA",
+    "Los sistemas son referencias conceptuales, NO extracciones reales",
+    "Pendiente validación TI/KAI"
+  ],
+  [
+    "Sede real de CUC",
+    "NO USADA",
+    "SEDE-DEMO-01 es ficticia, sin volúmenes ni dotación reales",
+    "Simulación"
+  ],
+  [
+    "Interpretación de tiempos",
+    "Simulados",
+    "No evaluar calidad, productividad clínica o cumplimiento real de Colsanitas",
+    "Aviso metodológico"
+  ],
+  [
+    "Acceso historia clínica",
+    "NO INCLUIDO",
+    "No se incluye diagnóstico, notas clínicas, nombres, ID personal ni resultados reales",
+    "Ley 1581 / Res 1995"
+  ]
+]

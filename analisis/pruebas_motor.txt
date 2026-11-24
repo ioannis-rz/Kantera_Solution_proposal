@@ -1,0 +1,13 @@
+test_casos_originales (test_modelo.ModeloTest) ... ok
+test_cohorte_ordenes (test_modelo.ModeloTest) ... ok
+test_demora_antes_y_despues (test_modelo.ModeloTest) ... ok
+test_filtro_denominador_vacio (test_modelo.ModeloTest) ... ok
+test_ordenes_pendientes_separadas (test_modelo.ModeloTest) ... ok
+test_recuento_y_denominadores (test_modelo.ModeloTest) ... ok
+test_sin_hitos_futuros (test_modelo.ModeloTest) ... ok
+test_umbrales_y_limite_estricto (test_modelo.ModeloTest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.655s
+
+OK
