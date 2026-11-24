@@ -16,7 +16,51 @@ def cargar(path=None):
     for sheet, cols in [('EPISODIOS',FECHAS_E),('ORDENES_DIAGNOSTICAS',FECHAS_O),('EVENTOS',['fecha_hora_evento']),('CAPACIDAD_SIMULADA',['fecha_hora_bloque'])]:
         for col in cols:
             w[sheet][col] = pd.to_datetime(w[sheet][col], errors='raise')
+    # La hoja es opcional para conservar compatibilidad con la base actual.
+    if 'VALORACIONES_MEDICAS' in w:
+        requeridas = {'valoracion_id', 'episodio_id', 'fecha_hora_valoracion'}
+        faltantes = requeridas.difference(w['VALORACIONES_MEDICAS'].columns)
+        if faltantes:
+            raise ValueError(f"VALORACIONES_MEDICAS no contiene las columnas requeridas: {sorted(faltantes)}")
+        w['VALORACIONES_MEDICAS']['fecha_hora_valoracion'] = pd.to_datetime(
+            w['VALORACIONES_MEDICAS']['fecha_hora_valoracion'], errors='raise'
+        )
     return w
+
+
+def valoraciones_al_corte(w, corte, ids=None):
+    """Devuelve las valoraciones registradas hasta el corte.
+
+    Si existe VALORACIONES_MEDICAS, usa sus registros 1:N por episodio.
+    En la base actual, que no tiene esa hoja, expone únicamente la primera
+    valoración disponible en EPISODIOS; no convierte Resultado revisado en
+    una revaloración médica.
+    """
+    columnas = ['valoracion_id', 'episodio_id', 'fecha_hora_valoracion', 'tipo_valoracion']
+    if 'VALORACIONES_MEDICAS' in w:
+        v = w['VALORACIONES_MEDICAS'].copy()
+        if 'tipo_valoracion' not in v.columns:
+            v['tipo_valoracion'] = 'No especificado'
+        v = v[v.fecha_hora_valoracion.le(corte)].copy()
+        v = v[columnas]
+    else:
+        e = w['EPISODIOS'][['episodio_id', 'primera_valoracion']].copy()
+        e = e[e.primera_valoracion.notna() & e.primera_valoracion.le(corte)]
+        v = e.rename(columns={'primera_valoracion': 'fecha_hora_valoracion'})
+        v['valoracion_id'] = 'VAL-INICIAL-' + v.episodio_id.astype(str)
+        v['tipo_valoracion'] = 'Primera valoración (dato de EPISODIOS)'
+        v = v[columnas]
+    if ids is not None:
+        v = v[v.episodio_id.isin(ids)]
+    return v.sort_values(['episodio_id', 'fecha_hora_valoracion', 'valoracion_id']).reset_index(drop=True)
+
+
+def ultima_valoracion(valoraciones, episodio_id):
+    """Obtiene la valoración más reciente de un episodio, si existe."""
+    v = valoraciones[valoraciones.episodio_id.eq(episodio_id)]
+    if v.empty:
+        return None
+    return v.sort_values(['fecha_hora_valoracion', 'valoracion_id']).iloc[-1]
 
 def corte_base(w):
     p = w['PARAMETROS']

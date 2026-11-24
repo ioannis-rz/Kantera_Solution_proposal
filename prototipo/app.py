@@ -62,7 +62,7 @@ with st.expander('Filtros de la cohorte',expanded=True):
     if estados: e=e[e.estado_corte.isin(estados)]
     if isinstance(fechas,(tuple,list)) and len(fechas)==2:
         e=e[e.fecha_turno.ge(pd.Timestamp(fechas[0])) & e.fecha_turno.lt(pd.Timestamp(fechas[1])+pd.Timedelta(days=1))]
-o=ordenes_al_corte(w,corte,e.episodio_id); k=indicadores(e,o)
+o=ordenes_al_corte(w,corte,e.episodio_id); v=valoraciones_al_corte(w,corte,e.episodio_id); k=indicadores(e,o)
 if rol!='Asistencial':
     st.caption('Todos los indicadores y órdenes usan la cohorte filtrada por fecha del turno; sólo incluyen hitos ocurridos hasta el corte. Una orden puede quedar pendiente después del egreso y se muestra como revisión de datos.')
     m1,m2,m3,m4,m5=st.columns(5)
@@ -103,6 +103,7 @@ if rol=='Asistencial':
 
     e_sesion=episodios_al_corte(w,corte)
     o_sesion=ordenes_al_corte(w,corte,e_sesion.episodio_id)
+    v_sesion=valoraciones_al_corte(w,corte,e_sesion.episodio_id)
     ids_existentes=set(e_sesion.episodio_id)
     ids_abiertos=set(e_sesion.loc[e_sesion.estado_corte.eq('Abierto'),'episodio_id'])
     iniciales=['DEM-URG-00085','DEM-URG-00289','DEM-URG-00223']
@@ -134,9 +135,9 @@ if rol=='Asistencial':
     for eid in seleccion:
         ep=e_sesion[e_sesion.episodio_id.eq(eid)].iloc[0]
         cerr=ep.estado_corte=='Cerrado'
-        if pd.isna(ep.primera_valoracion):
+        if v_sesion[v_sesion.episodio_id.eq(eid)].empty:
             inicio=ep.triage_fin if pd.notna(ep.triage_fin) else ep.fecha_turno
-            filas.append({'episodio_id':eid,'pendiente':'Sin primera valoración registrada','objeto':eid,
+            filas.append({'episodio_id':eid,'pendiente':'Sin valoración médica registrada','objeto':eid,
                 'desde':inicio,'edad_min':max(0,(corte-inicio).total_seconds()/60),'cerrado':cerr})
         oo_ep=o_sesion[o_sesion.episodio_id.eq(eid)]
         for _,ordr in oo_ep.iterrows():
@@ -173,6 +174,14 @@ if rol=='Asistencial':
         oo_ep=o_sesion[o_sesion.episodio_id.eq(eid)].copy()
         estado='Cerrado' if ep.estado_corte=='Cerrado' else 'Abierto'
         with st.expander(f"{eid} · {estado} · {len(oo_ep)} orden(es)",expanded=False):
+            v_ep=v_sesion[v_sesion.episodio_id.eq(eid)].sort_values('fecha_hora_valoracion')
+            if len(v_ep):
+                ultima=v_ep.iloc[-1]
+                st.markdown(f"**Última valoración:** {ultima.fecha_hora_valoracion:%d/%m/%Y %H:%M} · {ultima.tipo_valoracion}")
+                st.dataframe(v_ep[['fecha_hora_valoracion','tipo_valoracion']].rename(columns={'fecha_hora_valoracion':'Fecha y hora','tipo_valoracion':'Tipo de valoración'}),hide_index=True,width='stretch')
+            else:
+                st.info('No hay valoraciones médicas registradas hasta este corte.')
+            st.caption('La valoración más reciente se destaca para la consulta asistencial; el historial conserva todos los registros disponibles.')
             st.caption('Solicitud → toma/inicio → resultado disponible → resultado revisado. Los hitos se muestran por orden; no se infiere una relación con eventos que no contienen orden_id.')
             if len(oo_ep):
                 columnas=['orden_id','tipo_orden','fecha_solicitud','fecha_toma_o_inicio','fecha_resultado_disponible','fecha_resultado_revisado','estado_corte']
@@ -187,7 +196,7 @@ tabs=st.tabs(['Operación','Recorrido de un episodio','Órdenes diagnósticas','
 with tabs[0]:
     st.subheader('Cola y episodios al corte')
     st.dataframe(e[['episodio_id','categoria_triage','estado_corte','etapa','area_reportada','fecha_turno','transcurrido_min']],hide_index=True,width='stretch')
-    st.caption('Etapa derivada: resume hitos y órdenes; no es ubicación física. Área reportada: fotografía original disponible sólo el 15/10 a las 00:00. Observación y revaloración no tienen entradas/salidas propias en EVENTOS.')
+    st.caption('Etapa derivada: resume hitos y órdenes; no es ubicación física. Área reportada: fotografía original disponible sólo el 15/10 a las 00:00. Las valoraciones se consultan en su historial; los resultados revisados se mantienen como eventos diagnósticos independientes.')
     st.subheader('Señales para revisión humana')
     al=alertas(e,o,corte,ut,um,ur,uv)
     a1,a2=st.columns(2)
@@ -211,13 +220,34 @@ with tabs[1]:
         eid=st.selectbox('Episodio',options); r=e[e.episodio_id.eq(eid)].iloc[0]
         st.markdown(f"**{eid}** · Triage {r.categoria_triage} · **{r.estado_corte}** · {r.etapa}")
         st.caption(f"Área reportada al corte original: {r.area_reportada}. Tiempo desde turno hasta egreso/corte: {r.transcurrido_min:.0f} min.")
-        ev=w['EVENTOS']; ev=ev[ev.episodio_id.eq(eid) & ev.fecha_hora_evento.le(corte)].sort_values(['fecha_hora_evento','evento_id'])
+        v_ep=v[v.episodio_id.eq(eid)].sort_values('fecha_hora_valoracion')
+        st.subheader('Valoraciones médicas')
+        if len(v_ep):
+            ultima=v_ep.iloc[-1]
+            st.metric('Última valoración registrada',ultima.fecha_hora_valoracion.strftime('%d/%m/%Y %H:%M'))
+            st.dataframe(v_ep[['fecha_hora_valoracion','tipo_valoracion']].rename(columns={'fecha_hora_valoracion':'Fecha y hora','tipo_valoracion':'Tipo de valoración'}),hide_index=True,width='stretch')
+        else:
+            st.info('No hay valoraciones médicas registradas hasta este corte.')
+        ev=w['EVENTOS']; ev=ev[ev.episodio_id.eq(eid) & ev.fecha_hora_evento.le(corte)].sort_values(['fecha_hora_evento','evento_id']).copy()
+        # Incorpora al recorrido las valoraciones adicionales de la hoja dedicada.
+        # La primera valoración derivada de EPISODIOS ya suele estar en EVENTOS;
+        # se evita duplicarla cuando coincide exactamente en fecha y hora.
+        fechas_primera=set(ev.loc[ev.tipo_evento.eq('Primera valoración'),'fecha_hora_evento'])
+        v_extra=v_ep[~v_ep.fecha_hora_valoracion.isin(fechas_primera)].copy()
+        if len(v_extra):
+            v_extra['fecha_hora_evento']=v_extra.fecha_hora_valoracion
+            v_extra['tipo_evento']=v_extra.tipo_valoracion
+            v_extra['fase']='Valoración médica'
+            v_extra['evento_id']=v_extra.valoracion_id
+            v_extra['sistema_referencial']='VALORACIONES_MEDICAS'
+            ev=pd.concat([ev,v_extra[['fecha_hora_evento','tipo_evento','fase','evento_id','sistema_referencial']]],ignore_index=True)
+        ev=ev.sort_values(['fecha_hora_evento','evento_id']).reset_index(drop=True)
         fig=px.scatter(ev,x='fecha_hora_evento',y='fase',color='fase',hover_name='tipo_evento',hover_data=['evento_id'],labels={'fecha_hora_evento':'Hora simulada','fase':'Etapa'},color_discrete_sequence=px.colors.qualitative.Safe)
         fig.update_traces(marker_size=13);fig.update_layout(showlegend=False,height=340)
         st.plotly_chart(fig,width='stretch')
         ev=ev.copy();ev['min_desde_evento_anterior']=ev.fecha_hora_evento.diff().dt.total_seconds()/60
         st.dataframe(ev[['fecha_hora_evento','tipo_evento','fase','min_desde_evento_anterior','sistema_referencial']],hide_index=True,width='stretch')
-        st.caption('Separación temporal entre registros consecutivos, no duración clínica de una actividad. Puede haber eventos paralelos. EVENTOS no contiene orden_id; no se asignan sus hitos a una orden específica.')
+        st.caption('Separación temporal entre registros consecutivos, no duración clínica de una actividad. Puede haber eventos paralelos. Los eventos «Resultado revisado» representan revisión de resultados diagnósticos y no se interpretan como una nueva valoración médica. EVENTOS no contiene orden_id; no se asignan sus hitos a una orden específica.')
         spans=[]
         for name,(a,b) in list(PARES.items())[:4]:
             if pd.notna(r[a]) and pd.notna(r[b]):spans.append({'Intervalo':name,'Inicio':r[a],'Fin':r[b],'Minutos observados':(r[b]-r[a]).total_seconds()/60})
