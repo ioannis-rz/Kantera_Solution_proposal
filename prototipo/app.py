@@ -37,11 +37,11 @@ with st.sidebar:
     st.caption(f'Corte: {corte:%d/%m/%Y %H:%M} · hora local simulada (Bogotá).')
     st.divider()
     st.subheader('Umbrales de demostración')
-    ut=st.number_input('Espera de triage · min',min_value=1,value=30,step=5)
-    um=st.number_input('Espera médica III–V · min',min_value=1,value=120,step=5)
-    ur=st.number_input('Solicitud sin resultado · min',min_value=1,value=120,step=5)
+    ut=st.number_input('Tiempo entre turno y triage · min',min_value=1,value=30,step=5)
+    um=st.number_input('Espera médica triage III–V · min',min_value=1,value=120,step=5)
+    ur=st.number_input('Orden sin resultado · min',min_value=1,value=120,step=5)
     uv=st.number_input('Resultado sin revisión · min',min_value=1,value=30,step=5)
-    st.caption('Son parámetros ilustrativos, no ANS aprobados. Triage I: atención inmediata. II: referencia de 30 min desde clasificación, fija y separada del turno.')
+    st.caption('Son parámetros ilustrativos. Triage I: atención inmediata. II: referencia de 30 min desde clasificación, fija y separada del turno.')
 
 e=episodios_al_corte(w,corte)
 if rol=='Acompañantes (concepto)':
