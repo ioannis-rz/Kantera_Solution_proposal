@@ -8,13 +8,111 @@ import plotly.graph_objects as go
 from modelo import *
 
 st.set_page_config(page_title='URGENTIA 360° · Simulación',page_icon='◉',layout='wide')
+# Paleta semántica: las combinaciones de texto/fondo superan 4.5:1 (WCAG AA).
+COLORES = {
+    'critico_fondo': '#FEE4E2', 'critico_texto': '#912018',
+    'aviso_fondo': '#FEF0C7', 'aviso_texto': '#7A2E0E',
+    'normal_fondo': '#DCFCE7', 'normal_texto': '#166534',
+    'info_fondo': '#E0F2FE', 'info_texto': '#075985',
+    'neutro_fondo': '#F2F4F7', 'neutro_texto': '#344054',
+}
+
 st.markdown('''<style>
-.stApp {background:#f4f7fb;color:#172d43} h1,h2,h3 {color:#122c44}
-[data-testid="stMetric"] {background:white;border-radius:12px;padding:18px;border:1px solid #dce6ed}
-[data-testid="stMetricValue"] {color:#087f82} .eyebrow {color:#087f82;font-weight:700;letter-spacing:2px;font-size:13px}
-.notice {border-left:5px solid #e5a13a;padding:12px 18px;background:#fff4dd;border-radius:6px;margin:12px 0 20px}
-.stTabs [data-baseweb="tab"] {font-weight:600} footer {visibility:hidden}
+.stApp {background:#f4f7fb;color:#172d43}
+h1,h2,h3 {color:#122c44}
+[data-testid="stMetric"] {background:#ffffff;border-radius:12px;padding:18px;border:1px solid #dce6ed}
+[data-testid="stMetricValue"] {color:#075985}
+.eyebrow {color:#075985;font-weight:700;letter-spacing:1.5px;font-size:13px}
+.notice {border-left:5px solid #7A2E0E;padding:12px 18px;background:#FEF0C7;color:#344054;border-radius:6px;margin:12px 0 20px}
+.status-badge {display:inline-block;padding:4px 9px;border-radius:6px;font-size:12px;
+    font-weight:700;letter-spacing:.25px;border:1px solid currentColor}
+.status-critical {background:#FEE4E2;color:#912018}
+.status-warning {background:#FEF0C7;color:#7A2E0E}
+.status-ok {background:#DCFCE7;color:#166534}
+.status-info {background:#E0F2FE;color:#075985}
+.status-neutral {background:#F2F4F7;color:#344054}
+.stTabs [data-baseweb="tab"] {font-weight:600}
+.stTabs [data-baseweb="tab"]:focus-visible, button:focus-visible, input:focus-visible {
+    outline:3px solid #075985 !important; outline-offset:2px !important;
+}
+footer {visibility:hidden}
 </style>''',unsafe_allow_html=True)
+
+def agregar_senales_cercanas(e, o, corte, turno, medico, resultado, revision):
+    """Crea avisos visuales al acercarse al umbral; no modifica los cálculos del modelo."""
+    filas = []
+
+    def agregar(eid, objeto, motivo, minutos, umbral, tipo='Advertencia visual'):
+        filas.append({
+            'episodio_id': eid, 'objeto': objeto, 'motivo': motivo,
+            'minutos': round(float(minutos), 1), 'referencia': str(umbral), 'tipo': tipo
+        })
+
+    def cercano(valor, umbral):
+        return umbral > 0 and 0.8 * umbral <= valor <= umbral
+
+    for _, r in e.iterrows():
+        if pd.notna(r.egreso):
+            continue
+        if pd.isna(r.triage_inicio):
+            transcurrido = (corte - r.fecha_turno).total_seconds() / 60
+            if cercano(transcurrido, turno):
+                agregar(r.episodio_id, r.episodio_id, 'Espera de triage próxima al umbral', transcurrido, turno)
+        elif pd.notna(r.triage_fin) and pd.isna(r.primera_valoracion):
+            if r.categoria_triage == 'I':
+                continue  # La referencia es inmediata; no aplica una banda de proximidad.
+            umbral = 30 if r.categoria_triage == 'II' else medico
+            transcurrido = (corte - r.triage_fin).total_seconds() / 60
+            if cercano(transcurrido, umbral):
+                agregar(r.episodio_id, r.episodio_id, 'Espera de valoración próxima al umbral',
+                        transcurrido, umbral, 'Advertencia visual')
+
+    for _, r in o.iterrows():
+        if bool(r.episodio_cerrado):
+            continue  # No presentar elementos de episodios cerrados como avisos operativos.
+        if pd.isna(r.fecha_resultado_disponible):
+            transcurrido = float(r.edad_pendiente_min)
+            if cercano(transcurrido, resultado):
+                agregar(r.episodio_id, r.orden_id, 'Orden sin resultado próxima al umbral',
+                        transcurrido, resultado)
+        elif pd.isna(r.fecha_resultado_revisado):
+            transcurrido = float(r.espera_revision_min)
+            if cercano(transcurrido, revision):
+                agregar(r.episodio_id, r.orden_id, 'Resultado sin revisión próximo al umbral',
+                        transcurrido, revision)
+
+    return pd.DataFrame(filas, columns=['episodio_id', 'objeto', 'motivo', 'minutos', 'referencia', 'tipo'])
+
+
+def preparar_senales_visibles(senales):
+    """Añade etiquetas legibles; el color nunca es el único indicador."""
+    vista = senales.copy()
+    if vista.empty:
+        vista['Estado visual'] = pd.Series(dtype='object')
+        return vista
+    etiquetas = {
+        'Umbral demo': 'EXCEDIDO',
+        'Referencia normativa': 'REFERENCIA NORMATIVA',
+        'Calidad de datos': 'REVISAR DATOS',
+        'Advertencia visual': 'PRÓXIMO AL UMBRAL',
+    }
+    vista['Estado visual'] = vista.tipo.map(etiquetas).fillna('REVISAR')
+    # Triage I se comunica como revisión inmediata, no como demora cuantitativa.
+    es_inmediata = vista.motivo.str.contains('Triage I', case=False, na=False)
+    vista.loc[es_inmediata, 'Estado visual'] = 'REVISIÓN INMEDIATA'
+    return vista
+
+
+def estilo_estado_visual(columna):
+    estilos = {
+        'EXCEDIDO': 'background-color:#FEE4E2;color:#912018;font-weight:700',
+        'REFERENCIA NORMATIVA': 'background-color:#FEE4E2;color:#912018;font-weight:700',
+        'REVISIÓN INMEDIATA': 'background-color:#FEE4E2;color:#912018;font-weight:700',
+        'PRÓXIMO AL UMBRAL': 'background-color:#FEF0C7;color:#7A2E0E;font-weight:700',
+        'REVISAR DATOS': 'background-color:#F2F4F7;color:#344054;font-weight:700',
+        'REVISAR': 'background-color:#E0F2FE;color:#075985;font-weight:700',
+    }
+    return [estilos.get(valor, '') for valor in columna]
 
 @st.cache_data
 def datos(): return cargar()
@@ -199,10 +297,28 @@ with tabs[0]:
     st.caption('Etapa derivada: resume hitos y órdenes; no es ubicación física. Área reportada: fotografía original disponible sólo el 15/10 a las 00:00. Las valoraciones se consultan en su historial; los resultados revisados se mantienen como eventos diagnósticos independientes.')
     st.subheader('Señales para revisión humana')
     al=alertas(e,o,corte,ut,um,ur,uv)
+    cercanas=agregar_senales_cercanas(e,o,corte,ut,um,ur,uv)
+    senales=pd.concat([al,cercanas],ignore_index=True)
+    vista_senales=preparar_senales_visibles(senales)
+    operativas=int((senales.tipo.ne('Calidad de datos')).sum())
+    calidad=int(senales.tipo.eq('Calidad de datos').sum())
     a1,a2=st.columns(2)
-    a1.metric('Señales operativas activas',int(al.tipo.ne('Calidad de datos').sum()))
-    a2.metric('Señales sobre episodios cerrados',int(al.tipo.eq('Calidad de datos').sum()))
-    st.dataframe(al,hide_index=True,width='stretch')
+    a1.metric('Señales operativas',operativas)
+    a2.metric('Señales de calidad de datos',calidad)
+    st.markdown(
+        '<span class="status-badge status-critical">EXCEDIDO</span> '
+        '<span class="status-badge status-warning">PRÓXIMO AL UMBRAL</span> '
+        '<span class="status-badge status-neutral">REVISAR DATOS</span>',
+        unsafe_allow_html=True
+    )
+    st.caption('“Próximo” significa entre el 80% y el 100% del umbral configurado. Es una regla visual ilustrativa, no un umbral clínico.')
+    if vista_senales.empty:
+        st.success('No hay señales que mostrar para esta cohorte y este corte.')
+    else:
+        st.dataframe(
+            vista_senales.style.apply(estilo_estado_visual, subset=['Estado visual']),
+            hide_index=True, width='stretch'
+        )
     st.caption('Cada fila es una señal por episodio o por orden; no equivale a pacientes únicos. No ordena prioridad clínica. Revisar fuente, confirmar con el equipo y registrar la gestión en el sistema autorizado.')
     with st.expander('Demoras históricas de triage II'):
         st.dataframe(e[e.categoria_triage.eq('II') & e.triage_medico.gt(30)][['episodio_id','triage_fin','primera_valoracion','triage_medico','estado_corte']],hide_index=True,width='stretch')
