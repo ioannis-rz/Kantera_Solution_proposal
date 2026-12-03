@@ -234,30 +234,35 @@ with st.sidebar:
     )
     st.caption("Selección de contenido. No existe autenticación ni control de acceso real.")
 
-    replay = st.checkbox("Reproducir un corte histórico", value=False)
-    if replay:
-        dia = st.date_input(
-            "Fecha simulada",
-            value=pd.Timestamp("2026-10-04").date(),
-            min_value=pd.Timestamp("2026-10-01").date(),
-            max_value=limite.date(),
-        )
-        hora = st.time_input("Hora simulada", value=time(15, 0), step=60)
-        corte = min(pd.Timestamp(datetime.combine(dia, hora)), limite)
+    if rol in {"Coordinación", "Asistencial"}:
+        replay = st.checkbox("Reproducir un corte histórico", value=False)
+        if replay:
+            dia = st.date_input(
+                "Fecha simulada",
+                value=pd.Timestamp("2026-10-04").date(),
+                min_value=pd.Timestamp("2026-10-01").date(),
+                max_value=limite.date(),
+            )
+            hora = st.time_input("Hora simulada", value=time(15, 0), step=60)
+            corte = min(pd.Timestamp(datetime.combine(dia, hora)), limite)
+        else:
+            corte = limite
+        st.caption(f"Corte: {corte:%d/%m/%Y %H:%M} · hora local simulada (Bogotá).")
     else:
         corte = limite
-    st.caption(f"Corte: {corte:%d/%m/%Y %H:%M} · hora local simulada (Bogotá).")
+        st.caption("Directivos: selecciona el período de análisis en la vista.")
 
-    st.divider()
-    st.subheader("Umbrales de demostración")
-    ut = st.number_input("Tiempo entre turno y triage · min", min_value=1, value=30, step=5)
-    um = st.number_input("Espera médica triage III–V · min", min_value=1, value=120, step=5)
-    ur = st.number_input("Orden sin resultado · min", min_value=1, value=120, step=5)
-    uv = st.number_input("Resultado sin revisión · min", min_value=1, value=30, step=5)
-    st.caption(
-        "Son parámetros ilustrativos. Triage I: atención inmediata. "
-        "II: referencia de 30 min desde clasificación, fija y separada del turno."
-    )
+    if rol == "Coordinación":
+        st.divider()
+        st.subheader("Umbrales de demostración")
+        ut = st.number_input("Tiempo entre turno y triage · min", min_value=1, value=30, step=5)
+        um = st.number_input("Espera médica triage III–V · min", min_value=1, value=120, step=5)
+        ur = st.number_input("Orden sin resultado · min", min_value=1, value=120, step=5)
+        uv = st.number_input("Resultado sin revisión · min", min_value=1, value=30, step=5)
+        st.caption(
+            "Son parámetros ilustrativos. Triage I: atención inmediata. "
+            "II: referencia de 30 min desde clasificación, fija y separada del turno."
+        )
 
 # La vista de acompañantes es conceptual y no consulta episodios.
 if rol == "Acompañantes (concepto)":
@@ -277,77 +282,42 @@ if rol == "Acompañantes (concepto)":
     )
     st.stop()
 
-# Filtros de cohorte compartidos por Coordinación y Directivos.
-e_base = episodios_al_corte(w, corte)
-with st.expander("Filtros de la cohorte", expanded=True):
-    f1, f2, f3, f4 = st.columns([1, 1.4, 1, 1.6])
-    tri = f1.multiselect("Triage", ["I", "II", "III", "IV", "V", "Sin clasificar"])
-    etapas = f2.multiselect("Etapa derivada", sorted(e_base.etapa.unique()))
-    estados = f3.multiselect("Estado", ["Abierto", "Cerrado"])
-    fechas = f4.date_input(
-        "Periodo de generación del turno",
-        value=(pd.Timestamp("2026-10-01").date(), limite.date()),
-        min_value=pd.Timestamp("2026-10-01").date(),
-        max_value=limite.date(),
-    )
-
-    e = e_base.copy()
-    if tri:
-        e = e[e.categoria_triage.isin(tri)]
-    if etapas:
-        e = e[e.etapa.isin(etapas)]
-    if estados:
-        e = e[e.estado_corte.isin(estados)]
-    if isinstance(fechas, (tuple, list)) and len(fechas) == 2:
-        e = e[
-            e.fecha_turno.ge(pd.Timestamp(fechas[0]))
-            & e.fecha_turno.lt(pd.Timestamp(fechas[1]) + pd.Timedelta(days=1))
-        ]
-
-o = ordenes_al_corte(w, corte, e.episodio_id)
-v = valoraciones_al_corte(w, corte, e.episodio_id)
-k = indicadores(e, o)
-
-# La vista Asistencial conserva su propia selección de episodios fijados y no
-# hereda los filtros agregados, igual que en la versión previa del prototipo.
+# Cada perfil recibe el conjunto de datos que corresponde a su propósito.
 if rol == "Asistencial":
     asistencial.render(w, corte)
 elif rol == "Directivos":
-    st.caption(
-        "Todos los indicadores y órdenes usan la cohorte filtrada por fecha del turno; "
-        "sólo incluyen hitos ocurridos hasta el corte. Una orden puede quedar pendiente "
-        "después del egreso y se muestra como revisión de datos."
-    )
-    m1, m2, m3, m4, m5 = st.columns(5)
-    render_kpi(m1, "Episodios ficticios", k["episodios"], "Cohorte filtrada", "neutral")
-    render_kpi(m2, "Abiertos al corte", k["abiertos"], "Sin marca de egreso", "info")
-    media = k["turno_triage"]["media"]
-    render_kpi(
-        m3,
-        "Turno → triage · media",
-        f"{media:.1f} min" if media is not None else "Sin pares",
-        f"{k['turno_triage']['n']} pares válidos",
-        "info",
-    )
-    render_kpi(
-        m4, "Órdenes sin resultado", k["sin_resultado"],
-        "Pendientes de disponibilidad", "warning" if k["sin_resultado"] else "neutral",
-    )
-    render_kpi(
-        m5, "Disponibles sin revisión", k["sin_revision"],
-        "Pendientes de revisión", "warning" if k["sin_revision"] else "neutral",
-    )
-    st.caption(
-        f"Pares turno–triage: n={k['turno_triage']['n']}. Órdenes: n={len(o)}. "
-        "Abiertos: sin marca de egreso al corte; no se imputan duraciones finales."
-    )
-    st.caption(
-        f"Sin resultado: {int((o.fecha_resultado_disponible.isna() & o.episodio_cerrado).sum())} "
-        "órdenes en episodios cerrados (revisión de datos) y "
-        f"{int((o.fecha_resultado_disponible.isna() & ~o.episodio_cerrado).sum())} en abiertos."
-    )
-    directivos.render(e, k, w, corte, mostrar_tabla)
+    directivos.render(w, mostrar_tabla)
 else:
+    # Coordinación: filtros operativos y reproducción de un corte.
+    e_base = episodios_al_corte(w, corte)
+    with st.expander("Filtros de la cohorte", expanded=True):
+        f1, f2, f3, f4 = st.columns([1, 1.4, 1, 1.6])
+        tri = f1.multiselect("Triage", ["I", "II", "III", "IV", "V", "Sin clasificar"])
+        etapas = f2.multiselect("Etapa derivada", sorted(e_base.etapa.unique()))
+        estados = f3.multiselect("Estado", ["Abierto", "Cerrado"])
+        fechas = f4.date_input(
+            "Periodo de generación del turno",
+            value=(pd.Timestamp("2026-10-01").date(), limite.date()),
+            min_value=pd.Timestamp("2026-10-01").date(),
+            max_value=limite.date(),
+        )
+
+        e = e_base.copy()
+        if tri:
+            e = e[e.categoria_triage.isin(tri)]
+        if etapas:
+            e = e[e.etapa.isin(etapas)]
+        if estados:
+            e = e[e.estado_corte.isin(estados)]
+        if isinstance(fechas, (tuple, list)) and len(fechas) == 2:
+            e = e[
+                e.fecha_turno.ge(pd.Timestamp(fechas[0]))
+                & e.fecha_turno.lt(pd.Timestamp(fechas[1]) + pd.Timedelta(days=1))
+            ]
+
+    o = ordenes_al_corte(w, corte, e.episodio_id)
+    v = valoraciones_al_corte(w, corte, e.episodio_id)
+    k = indicadores(e, o)
     coordinacion.render(
         e, o, v, w, corte, k,
         ut, um, ur, uv,

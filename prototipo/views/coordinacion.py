@@ -26,6 +26,34 @@ def render(
 
     with tabs[0]:
         st.subheader('Cola y episodios al corte')
+        m1, m2, m3, m4, m5 = st.columns(5)
+        render_kpi(m1, "Episodios ficticios", k["episodios"], "Cohorte filtrada", "neutral")
+        render_kpi(m2, "Abiertos al corte", k["abiertos"], "Sin marca de egreso", "info")
+        media = k["turno_triage"]["media"]
+        render_kpi(
+            m3,
+            "Turno → triage · media",
+            f"{media:.1f} min" if media is not None else "Sin pares",
+            f"{k['turno_triage']['n']} pares válidos",
+            "info",
+        )
+        render_kpi(
+            m4, "Órdenes sin resultado", k["sin_resultado"],
+            "Pendientes de disponibilidad", "warning" if k["sin_resultado"] else "neutral",
+        )
+        render_kpi(
+            m5, "Disponibles sin revisión", k["sin_revision"],
+            "Pendientes de revisión", "warning" if k["sin_revision"] else "neutral",
+        )
+        st.caption(
+            f"Pares turno–triage: n={k['turno_triage']['n']}. Órdenes: n={len(o)}. "
+            "Abiertos: sin marca de egreso al corte; no se imputan duraciones finales."
+        )
+        st.caption(
+            f"Sin resultado: {int((o.fecha_resultado_disponible.isna() & o.episodio_cerrado).sum())} "
+            "órdenes en episodios cerrados (revisión de datos) y "
+            f"{int((o.fecha_resultado_disponible.isna() & ~o.episodio_cerrado).sum())} en abiertos."
+        )
         mostrar_tabla(
             e[[
                 'episodio_id', 'categoria_triage', 'estado_corte', 'etapa',
